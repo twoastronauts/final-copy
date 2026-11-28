@@ -1,0 +1,74 @@
+import {test,expect,type Page} from '@playwright/test';
+
+async function newScript(page:Page) {
+ await page.goto('/');
+ await page.getByRole('button',{name:'New screenplay',exact:true}).first().click();
+ const editor=page.getByRole('textbox',{name:'Screenplay editor'});
+ await expect(editor).toBeFocused();
+ return editor;
+}
+test('write a scene using the documented Windows keyboard sequence',async({page})=>{
+ const editor=await newScript(page);
+ await page.keyboard.type('i');
+ await expect(page.getByRole('listbox',{name:'Scene intro'})).toBeVisible();
+ await page.keyboard.press('Tab');
+ await page.keyboard.type('house');
+ await page.keyboard.press('Tab');
+ await expect(page.getByRole('listbox',{name:'Time'})).toBeVisible();
+ await page.keyboard.press('ArrowDown');await page.keyboard.press('Tab');
+ await page.keyboard.type('sam opens the door.');
+ await page.keyboard.press('Enter');await page.keyboard.press('Tab');
+ await page.keyboard.type('sam');await page.keyboard.press('Tab');
+ await page.keyboard.type('quietly');await page.keyboard.press('Enter');
+ await page.keyboard.type('come in.');
+ await expect(editor.locator('p')).toHaveText(['INT. HOUSE - NIGHT','Sam opens the door.','SAM','(quietly)','Come in.']);
+ await expect(editor.locator('p').nth(4)).toHaveAttribute('data-kind','Dialogue');
+ await page.keyboard.press('Enter');await page.keyboard.press('Enter');
+ await expect(page.getByRole('listbox',{name:'Elements'})).toBeVisible();
+ await page.keyboard.press('c');await page.keyboard.type('s');
+ await expect(page.getByRole('option',{name:'SAM',exact:true})).toBeVisible();
+ await page.keyboard.press('Enter');await page.keyboard.type('again.');
+ await expect(editor.locator('p').last()).toHaveText('Again.');
+ await expect(editor.locator('p').nth(5)).toHaveText('SAM');
+});
+test('split, format, paste, undo and return to a script tab',async({page,context})=>{
+ const editor=await newScript(page);
+ await page.keyboard.press('Control+5');await page.keyboard.type('one two');
+ await page.keyboard.press('Control+ArrowLeft');await page.keyboard.press('Enter');
+ await expect(editor.locator('p')).toHaveText(['One ','two']);
+ await expect(editor.locator('p').last()).toHaveAttribute('data-kind','Dialogue');
+ await page.keyboard.press('Control+End');await page.keyboard.press('Shift+Enter');await page.keyboard.type('more');
+ await expect(editor.locator('p').last()).toHaveText('two\nmore',{useInnerText:false});
+ await page.keyboard.press('Control+2');
+ await context.grantPermissions(['clipboard-read','clipboard-write']);
+ await page.evaluate(()=>navigator.clipboard.writeText('Mixé\n\n東京'));
+ await page.keyboard.press('Control+v');
+ await expect(editor.locator('p').last()).toHaveText('東京');
+ const ids=await editor.locator('p').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-id')));
+ expect(new Set(ids).size).toBe(ids.length);
+ await page.keyboard.press('Control+z');
+ await expect(editor).not.toContainText('東京');
+ await page.keyboard.type('ext.');await page.keyboard.type(' market - day');
+ await expect(editor.locator('p').last()).toHaveAttribute('data-kind','Scene Heading');
+ await expect(editor.locator('p').last()).toHaveText('EXT. MARKET - DAY');
+ await page.keyboard.press('Control+n');
+ const tabs=page.locator('.document-tabs > div > button:first-child');
+ await tabs.first().click();
+ await expect(editor).toBeFocused();
+ await page.keyboard.press('Control+z');
+ await expect(editor.locator('p').last()).not.toHaveText('EXT. MARKET - DAY');
+});
+test('blank elements change in place and committed IME text survives enter',async({page})=>{
+ const editor=await newScript(page);
+ await page.keyboard.press('Control+2');await page.keyboard.press('Tab');await page.keyboard.press('Tab');
+ await expect(editor.locator('p')).toHaveCount(1);
+ await expect(editor.locator('p')).toHaveAttribute('data-kind','Transition');
+ await page.keyboard.press('Shift+Tab');
+ await expect(editor.locator('p')).toHaveAttribute('data-kind','Character');
+ const cdp=await page.context().newCDPSession(page);
+ await cdp.send('Input.imeSetComposition',{text:'あき',selectionStart:2,selectionEnd:2});
+ await cdp.send('Input.insertText',{text:'秋'});
+ await expect(editor.locator('p')).toHaveText('秋');
+ await page.keyboard.press('Enter');await page.keyboard.type('hello.');
+ await expect(editor.locator('p')).toHaveText(['秋','Hello.']);
+});

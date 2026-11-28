@@ -1,0 +1,10 @@
+.typing-menu,.typing-ghost {position:fixed;z-index:24}
+.typing-menu[hidden],.typing-ghost[hidden] {display:none}
+.typing-menu {min-width:155px;max-width:min(360px,calc(100vw - 8px));background:#fff;color:#1d2830;border:1px solid #b1bbc3;border-radius:3px;box-shadow:0 3px 12px #132c3a26;font:12px "Segoe UI",sans-serif}
+.typing-menu-title {padding:4px 8px;border-bottom:1px solid #dae0e4;font-weight:600}
+.typing-menu [role=listbox] {position:relative;overflow:auto;max-height:min(230px,42vh);padding:2px}
+.typing-menu button {background:transparent;border:0;color:inherit;font:inherit;display:block;width:100%;text-align:left;overflow-wrap:anywhere;padding:3px 7px;border-radius:1px;min-height:21px}
+.typing-menu button[aria-selected=true] {background:#246194;color:#fff}
+.typing-menu button:hover {outline:1px solid #7ba3c3;outline-offset:-1px}
+.typing-menu kbd {display:inline-block;font:inherit;min-width:22px;opacity:.78}
+.typing-ghost {color:#88929a;white-space:pre;pointer-events:none;user-select:none}

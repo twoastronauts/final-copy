@@ -1,0 +1,228 @@
+[
+  {
+    "name": "@napi-rs/canvas",
+    "version": "1.0.13",
+    "license": "MIT",
+    "repository": "git+https://github.com/Brooooooklyn/canvas.git",
+    "licenseFiles": [
+      "licenses/dependencies/_napi-rs_canvas-1.0.13-LICENSE"
+    ]
+  },
+  {
+    "name": "@napi-rs/canvas-win32-x64-msvc",
+    "version": "1.0.13",
+    "license": "MIT",
+    "repository": "git+https://github.com/Brooooooklyn/canvas.git",
+    "licenseFiles": [
+      "licenses/dependencies/napi-canvas-native-LICENSE"
+    ]
+  },
+  {
+    "name": "@xmldom/xmldom",
+    "version": "0.8.15",
+    "license": "MIT",
+    "repository": "git://github.com/xmldom/xmldom.git",
+    "licenseFiles": [
+      "licenses/dependencies/_xmldom_xmldom-0.8.15-LICENSE"
+    ]
+  },
+  {
+    "name": "isomorphic.js",
+    "version": "0.2.5",
+    "license": "MIT",
+    "repository": "git+https://github.com/dmonad/isomorphic.js.git",
+    "licenseFiles": [
+      "licenses/dependencies/isomorphic.js-0.2.5-LICENSE"
+    ]
+  },
+  {
+    "name": "lib0",
+    "version": "0.2.119",
+    "license": "MIT",
+    "repository": "git+https://github.com/dmonad/lib0.git",
+    "licenseFiles": [
+      "licenses/dependencies/lib0-0.2.119-LICENSE"
+    ]
+  },
+  {
+    "name": "lucide-react",
+    "version": "0.468.0",
+    "license": "ISC",
+    "repository": "https://github.com/lucide-icons/lucide.git",
+    "licenseFiles": [
+      "licenses/dependencies/lucide-react-0.468.0-LICENSE"
+    ]
+  },
+  {
+    "name": "orderedmap",
+    "version": "2.1.1",
+    "license": "MIT",
+    "repository": "git+https://github.com/marijnh/orderedmap.git",
+    "licenseFiles": [
+      "licenses/dependencies/orderedmap-2.1.1-LICENSE"
+    ]
+  },
+  {
+    "name": "pdfjs-dist",
+    "version": "6.4.299",
+    "license": "Apache-2.0",
+    "repository": "git+https://github.com/mozilla/pdf.js.git",
+    "licenseFiles": [
+      "licenses/dependencies/pdfjs-dist-6.4.299-LICENSE",
+      "licenses/dependencies/pdfjs-standard_fonts-LICENSE_FOXIT",
+      "licenses/dependencies/pdfjs-standard_fonts-LICENSE_LIBERATION",
+      "licenses/dependencies/pdfjs-wasm-LICENSE_JBIG2",
+      "licenses/dependencies/pdfjs-wasm-LICENSE_OPENJPEG",
+      "licenses/dependencies/pdfjs-wasm-LICENSE_PDFJS_JBIG2",
+      "licenses/dependencies/pdfjs-wasm-LICENSE_PDFJS_OPENJPEG",
+      "licenses/dependencies/pdfjs-wasm-LICENSE_PDFJS_QCMS",
+      "licenses/dependencies/pdfjs-wasm-LICENSE_QCMS",
+      "licenses/dependencies/pdfjs-iccs-LICENSE",
+      "licenses/dependencies/pdfjs-cmaps-LICENSE"
+    ]
+  },
+  {
+    "name": "prosemirror-commands",
+    "version": "1.7.2",
+    "license": "MIT",
+    "repository": "git+https://code.haverbeke.berlin/prosemirror/prosemirror-commands.git",
+    "licenseFiles": [
+      "licenses/dependencies/prosemirror-commands-1.7.2-LICENSE"
+    ]
+  },
+  {
+    "name": "prosemirror-history",
+    "version": "1.5.1",
+    "license": "MIT",
+    "repository": "git+https://code.haverbeke.berlin/prosemirror/prosemirror-history.git",
+    "licenseFiles": [
+      "licenses/dependencies/prosemirror-history-1.5.1-LICENSE"
+    ]
+  },
+  {
+    "name": "prosemirror-keymap",
+    "version": "1.2.3",
+    "license": "MIT",
+    "repository": "git://github.com/prosemirror/prosemirror-keymap.git",
+    "licenseFiles": [
+      "licenses/dependencies/prosemirror-keymap-1.2.3-LICENSE"
+    ]
+  },
+  {
+    "name": "prosemirror-model",
+    "version": "1.25.12",
+    "license": "MIT",
+    "repository": "git+https://code.haverbeke.berlin/prosemirror/prosemirror-model.git",
+    "licenseFiles": [
+      "licenses/dependencies/prosemirror-model-1.25.12-LICENSE"
+    ]
+  },
+  {
+    "name": "prosemirror-state",
+    "version": "1.4.4",
+    "license": "MIT",
+    "repository": "git://github.com/prosemirror/prosemirror-state.git",
+    "licenseFiles": [
+      "licenses/dependencies/prosemirror-state-1.4.4-LICENSE"
+    ]
+  },
+  {
+    "name": "prosemirror-transform",
+    "version": "1.12.4",
+    "license": "MIT",
+    "repository": "git+https://code.haverbeke.berlin/prosemirror/prosemirror-transform.git",
+    "licenseFiles": [
+      "licenses/dependencies/prosemirror-transform-1.12.4-LICENSE"
+    ]
+  },
+  {
+    "name": "prosemirror-view",
+    "version": "1.42.8",
+    "license": "MIT",
+    "repository": "git+https://code.haverbeke.berlin/prosemirror/prosemirror-view.git",
+    "licenseFiles": [
+      "licenses/dependencies/prosemirror-view-1.42.8-LICENSE"
+    ]
+  },
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "repository": "https://github.com/react/react.git",
+    "licenseFiles": [
+      "licenses/dependencies/react-19.3.1-LICENSE"
+    ]
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT",
+    "repository": "https://github.com/react/react.git",
+    "licenseFiles": [
+      "licenses/dependencies/react-dom-19.3.1-LICENSE"
+    ]
+  },
+  {
+    "name": "rope-sequence",
+    "version": "1.3.4",
+    "license": "MIT",
+    "repository": "git+https://github.com/marijnh/rope-sequence.git",
+    "licenseFiles": [
+      "licenses/dependencies/rope-sequence-1.3.4-LICENSE"
+    ]
+  },
+  {
+    "name": "scheduler",
+    "version": "0.28.0",
+    "license": "MIT",
+    "repository": "https://github.com/react/react.git",
+    "licenseFiles": [
+      "licenses/dependencies/scheduler-0.28.0-LICENSE"
+    ]
+  },
+  {
+    "name": "w3c-keyname",
+    "version": "2.2.8",
+    "license": "MIT",
+    "repository": "git+https://github.com/marijnh/w3c-keyname.git",
+    "licenseFiles": [
+      "licenses/dependencies/w3c-keyname-2.2.8-LICENSE"
+    ]
+  },
+  {
+    "name": "ws",
+    "version": "8.22.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/websockets/ws.git",
+    "licenseFiles": [
+      "licenses/dependencies/ws-8.22.0-LICENSE"
+    ]
+  },
+  {
+    "name": "y-prosemirror",
+    "version": "1.3.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/yjs/y-prosemirror.git",
+    "licenseFiles": [
+      "licenses/dependencies/y-prosemirror-1.3.7-LICENSE"
+    ]
+  },
+  {
+    "name": "y-protocols",
+    "version": "1.0.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/yjs/y-protocols.git",
+    "licenseFiles": [
+      "licenses/dependencies/y-protocols-1.0.7-LICENSE"
+    ]
+  },
+  {
+    "name": "yjs",
+    "version": "13.6.33",
+    "license": "MIT",
+    "repository": "https://github.com/yjs/yjs.git",
+    "licenseFiles": [
+      "licenses/dependencies/yjs-13.6.33-LICENSE"
+    ]
+  }
+]
