@@ -6,6 +6,10 @@ Download the [Windows installer and portable ZIP](https://github.com/twoastronau
 
 **Release status: alpha.** The Windows manual and official screenplay templates guide development. Exact Final Draft 13 appearance, pagination, production interchange and keyboard behavior across every case remain unverified. See the [compatibility matrix](docs/compatibility.md) and [manual topic inventory](docs/manual-index.md).
 
+![Final Copy screenplay workspace](docs/writing.png)
+
+[View the Beat Board](docs/beat-board.png)
+
 ## Keeping drafts
 
 Ctrl+S saves your screenplay as FDX. Existing files are replaced through a temporary file and the previous contents are kept alongside them with a .bak suffix. If the source changes on disk, Save reports the conflict and lets you save a separate copy.
