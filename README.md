@@ -2,6 +2,8 @@
 
 Final Copy is an independent, GPL-licensed screenplay editor for Windows 11 x64. Start a screenplay, type a scene heading and press Enter to write action. Tab from action to a character cue, then press Enter for dialogue. Try the original **The Last Light** screenplay from the welcome screen.
 
+Download the [Windows installer and portable ZIP](https://github.com/twoastronauts/final-copy/releases).
+
 **Release status: alpha.** The Windows manual and official screenplay templates guide development. Exact Final Draft 13 appearance, pagination, production interchange and keyboard behavior across every case remain unverified. See the [compatibility matrix](docs/compatibility.md) and [manual topic inventory](docs/manual-index.md).
 
 ## Keeping drafts

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FinalDraft DocumentType="Script" Template="No" Version="6">
+  <Content>
+    <Paragraph Type="Scene Heading" Number="3"><SceneProperties Title="Card title"><Summary><Paragraph Alignment="Left"><Text Style="Italic">Reach the gate.</Text></Paragraph></Summary></SceneProperties><Text>EXT. GATE</Text></Paragraph>
+    <Paragraph Type="Action"><Text RevisionID="1">A bell rings.</Text></Paragraph>
+    <Paragraph Type="Scene Heading" Number="4" VendorWrapper="keep"><Text>Omitted</Text><OmittedScene VendorArchive="keep"><Paragraph Type="Scene Heading"><Text>INT. SHED</Text></Paragraph><Paragraph Type="Action"><Text>Rain taps a tin roof.</Text></Paragraph></OmittedScene></Paragraph>
+    <Paragraph Type="Scene Heading" Number="5"><Text>INT. CAB</Text></Paragraph>
+  </Content>
+  <ScriptNotes>
+    <ScriptNote Id="7" Range="12,16" WriterName="Editor" Type="Continuity" Color="#112233445566"><Paragraph><Text Style="Bold">Which bell?</Text></Paragraph></ScriptNote>
+    <TableColumnSettings custom="preserve" />
+  </ScriptNotes>
+  <Revisions ActiveSet="1" RevisionMode="Yes" Location="7.75">
+    <Revision ID="1" Name="Blue pass" Mark="*" PageColor="#8888AAAAFFFF" Color="#111122223333" FullRevision="No" />
+  </Revisions>
+</FinalDraft>

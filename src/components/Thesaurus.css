@@ -1,0 +1,5 @@
+.thesaurus-senses {max-height:48vh;overflow:auto}
+.thesaurus-senses section {border-top:1px solid var(--border);padding:10px 0}
+.thesaurus-senses h3,.thesaurus-senses p {margin:0 0 6px}
+.thesaurus-senses h3 {font-size:13px}
+.thesaurus-words {display:flex;flex-wrap:wrap;gap:5px}

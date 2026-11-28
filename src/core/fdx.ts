@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import {nativeScriptParagraphs as scriptParagraphs,readNativeProduction,writeNativeProduction,captureNativeProduction} from './native-production';
 import {DOMParser, XMLSerializer} from '@xmldom/xmldom';
 import {createParagraph, newDocument, normalizeDocument} from './model';
 import type {ScreenplayDocument, Paragraph, TextMark, ImportResult, ElementStyle} from './types';
@@ -13,13 +14,6 @@ function parse(xml:string) {
  const d=new DOMParser({errorHandler:{warning:warn,error:warn,fatalError:warn}}).parseFromString(xml,'application/xml');
  if(error||d.documentElement?.tagName!=='FinalDraft'||!first(d.documentElement,'Content'))throw Error('Invalid Final Draft XML screenplay.');
  return d;
-}
-function scriptParagraphs(body:Element):Element[] {
- return children(body).flatMap(node=>{
-  const group=node.tagName==='DualDialogue'?node:first(node,'DualDialogue');
-  if(group)return children(group,'Paragraph');
-  return node.tagName==='Paragraph'?[node]:[];
- });
 }
 const yes=(v:boolean)=>v?'Yes':'No';
 const number=(el:Element|undefined,key:string,fallback:number)=>{
@@ -96,7 +90,7 @@ function checkExtension(raw:Record<string,unknown>) {
 }
 const nativeShape=(doc:ScreenplayDocument)=>JSON.stringify({
  title:doc.title,titlePage:doc.titlePage,paragraphs:doc.paragraphs.map(({id,...p})=>p),
- settings:doc.settings,notes:doc.notes,beats:doc.beats,edges:doc.edges,revisionSets:doc.revisionSets.map(({date,...set})=>set),tags:doc.tags,changes:doc.changes
+ settings:doc.settings,notes:doc.notes.map(({paragraphId,...n})=>({...n,paragraph:doc.paragraphs.findIndex(p=>p.id===paragraphId)})),beats:doc.beats,edges:doc.edges,revisionSets:doc.revisionSets.map(({date,...set})=>set),tags:doc.tags,changes:doc.changes
 });
 export function importFdx(content:string):ImportResult {
  const root=parse(content).documentElement,doc=newDocument(),nodes=scriptParagraphs(first(root,'Content')!);
@@ -129,6 +123,7 @@ export function importFdx(content:string):ImportResult {
    else for(const key of ['watermark','showSceneNumbers','trackChanges','revisionMode','activeRevision','mores','continueds','lineHeight'] as const)Object.assign(doc.settings,{[key]:meta.settings[key]});
   }catch{issues.push({code:'EXTENSION_INVALID',severity:'warning',message:'Additional Final Copy data could not be read. Review the imported screenplay.'});}
  }
+ readNativeProduction(root,doc,nodes);
  doc.sourceXml=content;doc.sourceParagraphIds=doc.paragraphs.map(p=>p.id);
  if(doc.settings.font!=='Courier Prime')issues.push({code:'FONT',severity:'warning',message:'Requested font: '+doc.settings.font+'. Unavailable fonts fall back to Courier Prime and may change line breaks.'});
  if(!extension)issues.push({code:'FDX_METADATA',severity:'warning',message:'Advanced production and planning data is retained in the source XML. Check edited files in Final Draft before production use.'});
@@ -163,6 +158,8 @@ export function exportFdx(doc:ScreenplayDocument,template=false) {
   if((baseline.id===doc.id||!first(root,'FinalCopyData'))&&nativeShape(doc)===nativeShape(baseline))return doc.sourceXml;
  }
  root.setAttribute('Template',yes(template));
+ const productionSource=captureNativeProduction(root,doc.sourceParagraphIds||[]);
+ const emitted:Element[]=[];
  const body=first(root,'Content')!, originals=scriptParagraphs(body);
  const byId=new Map((doc.sourceParagraphIds||[]).map((id,i)=>[id,originals[i]]));
  const sameOrder=doc.paragraphs.length===originals.length&&doc.paragraphs.every((p,i)=>byId.get(p.id)===originals[i]&&!!p.dualDialogue===(originals[i].parentNode?.nodeName==='DualDialogue'));
@@ -172,7 +169,7 @@ export function exportFdx(doc:ScreenplayDocument,template=false) {
  let dual:Element|undefined;
  for(const p of doc.paragraphs){
   const el=byId.get(p.id)||d.createElement('Paragraph');
-  el.setAttribute('FinalCopyID',p.id);el.setAttribute('Type',p.kind);
+  emitted.push(el);el.setAttribute('FinalCopyID',p.id);el.setAttribute('Type',p.kind);
   updateRuns(el,p);
   for(const [k,v] of Object.entries({Number:p.sceneNumber,StartsNewPage:p.pageBreakBefore?'Yes':null,Omitted:p.omitted?'Yes':null})){
    if(v)el.setAttribute(k,v);else if(el.hasAttribute(k)&&el.getAttribute(k)!=='No')el.removeAttribute(k);
@@ -211,6 +208,7 @@ export function exportFdx(doc:ScreenplayDocument,template=false) {
    const n=d.createElement(field[token]?'DynamicLabel':'Text');if(field[token])n.setAttribute('Type',field[token]);else n.appendChild(d.createTextNode(token));p.appendChild(n);
   }}
  }
+ writeNativeProduction(root,doc,emitted,productionSource);
  for(const item of children(root,'FinalCopyData'))root.removeChild(item);
  const extension=child(root,'FinalCopyData');extension.setAttribute('Version','2');
  const {sourceXml,sourceParagraphIds,...state}=doc;

@@ -1,5 +1,5 @@
 import type {EditorView} from 'prosemirror-view';
-import type {Transaction} from 'prosemirror-state';
+import {TextSelection, type Transaction} from 'prosemirror-state';
 import type {DocumentSettings} from '../core/types';
 import {addElement,blank,elementChoices,enterElement,reformat,smartMatches,tabElement,tabTarget,type Matches} from './typing';
 
@@ -131,6 +131,18 @@ export class TypingMenu {
   }
   key(event:KeyboardEvent) {
     if (this.view.composing || event.isComposing || event.keyCode===229) return false;
+    // Chromium dispatches selectionchange asynchronously after native word navigation.
+    // Read the live caret before a structural key so fast consecutive keys split at it.
+    if (event.key==='Enter' || event.key==='Tab' || (event.ctrlKey && /^(?:Digit|Numpad)\d$/.test(event.code))) {
+      const selection=this.view.dom.ownerDocument.getSelection();
+      if (selection?.anchorNode && selection.focusNode && this.view.dom.contains(selection.anchorNode) && this.view.dom.contains(selection.focusNode)) {
+        const anchor=this.view.posAtDOM(selection.anchorNode,selection.anchorOffset);
+        const head=this.view.posAtDOM(selection.focusNode,selection.focusOffset);
+        const state=this.view.state;
+        if ((anchor!==state.selection.anchor || head!==state.selection.head) && state.doc.resolve(anchor).parent.inlineContent && state.doc.resolve(head).parent.inlineContent)
+          this.view.dispatch(state.tr.setSelection(TextSelection.create(state.doc,anchor,head)));
+      }
+    }
     const state=this.view.state;
     const settings=this.settings();
     if (event.ctrlKey && !event.altKey && !event.metaKey) {
@@ -178,3 +190,4 @@ export class TypingMenu {
     return false;
   }
 }
+

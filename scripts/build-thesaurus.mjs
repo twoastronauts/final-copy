@@ -29,7 +29,7 @@ for (const pos of ['noun', 'verb', 'adj', 'adv']) {
   }
   const forms = await readFile(path.join(source, 'dict', pos + '.exc'), 'utf8');
   for (const line of forms.trim().split(/\r?\n/)) {
-    exceptions.push([pos, ...line.trim().replaceAll('_', ' ').split(/ +/)]);
+    exceptions.push([pos, ...line.trim().split(/ +/).map(word=>word.replaceAll('_', ' '))]);
   }
 }
 const data = gzipSync(JSON.stringify({license,senses,exceptions}), {level:9});

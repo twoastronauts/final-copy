@@ -3,7 +3,7 @@ import {Schema,Node as PMNode,Fragment,Slice} from 'prosemirror-model';
 import {EditorState,TextSelection,Plugin} from 'prosemirror-state';
 import {EditorView} from 'prosemirror-view';
 import {keymap} from 'prosemirror-keymap';
-import {history,undo,redo} from 'prosemirror-history';
+import {history,undo,redo,closeHistory} from 'prosemirror-history';
 import {baseKeymap,toggleMark} from 'prosemirror-commands';
 import {Paragraph,ScreenplayDocument,TextMark} from '../core/types';
 import {screenplayDecorations,editorLayout,PAGE_GAP} from './pagination';
@@ -180,6 +180,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
     blur(){menu.hide();return false;}
    },
    dispatchTransaction(tr){
+    if(tr.getMeta('uiEvent')==='paste')closeHistory(tr);
     const next=view.state.apply(tr);view.updateState(next);
     menu?.hide();
     if(tr.docChanged && !tr.getMeta('externalUpdate')){
@@ -246,4 +247,6 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
   </div>
  </div>;
 });
+
+
 
