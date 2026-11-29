@@ -4,7 +4,7 @@ Final Copy is an independent, GPL-licensed screenplay editor for Windows 11 x64.
 
 Download the [Windows installer and portable ZIP](https://github.com/twoastronauts/final-copy/releases).
 
-**Release status: alpha.** The Windows manual and official screenplay templates guide development. Exact Final Draft 13 appearance, pagination, production interchange and keyboard behavior across every case remain unverified. See the [compatibility matrix](docs/compatibility.md) and [manual topic inventory](docs/manual-index.md).
+**Windows release 1.0.0.** The Windows manual and official screenplay templates guide development. Exact Final Draft 13 appearance, pagination, production interchange and keyboard behavior across every case remain unverified. See the [compatibility matrix](docs/compatibility.md) and [manual topic inventory](docs/manual-index.md).
 
 ![Final Copy screenplay workspace](docs/writing.png)
 
@@ -12,7 +12,7 @@ Download the [Windows installer and portable ZIP](https://github.com/twoastronau
 
 ## Keeping drafts
 
-Ctrl+S saves your screenplay as FDX. Existing files are replaced through a temporary file and the previous contents are kept alongside them with a .bak suffix. If the source changes on disk, Save reports the conflict and lets you save a separate copy.
+Ctrl+S saves your screenplay. Save As offers FDX and FCX, the Final Copy extension for the same XML format. Existing files are replaced through a temporary file and the previous contents are kept alongside them with a .bak suffix. If the source changes on disk, Save reports the conflict and lets you save a separate copy.
 
 Final Copy also keeps dated FDX versions after three seconds idle, or approximately every thirty seconds during continuous writing. In **File → Version history**, open a version to work in a separate tab. The welcome screen lists versions from all documents, including untitled drafts. **Open versions folder** opens the archive in Explorer. Versions are grouped by a stable document ID, so scripts with the same title stay separate. Names include a readable title, UTC timestamp and content identifier. Identical successive snapshots are skipped. Desktop versions stay on disk until you remove them. History uses the same drive as your account and is subject to available space.
 

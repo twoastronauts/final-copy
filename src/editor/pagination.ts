@@ -80,8 +80,9 @@ export function screenplayDecorations(state:EditorState,script:ScreenplayDocumen
    if(previous?.paragraphId!==line.paragraphId) {
     const meta=node.attrs.meta;
     const style=settings.elements[node.attrs.kind]||settings.elements.Action;
-    const css=[
-     'top:'+(y-settings.marginTop)+'pt','left:'+style.left+'pt','right:'+style.right+'pt',
+    const revision=script.revisionSets.find(r=>r.id===meta.revisionId);
+    const css=[revision&&/^#[0-9a-f]{6}$/i.test(revision.color)?"--revision-color:"+revision.color:"",
+     'top:'+(y-settings.marginTop)+'pt',meta.dualDialogue?'left:'+(line.x-settings.marginLeft)+'pt;width:'+line.width+'pt;right:auto':'left:'+style.left+'pt;right:'+style.right+'pt',
      'text-align:'+(style.alignment?.toLowerCase()==='full'?'justify':style.alignment?.toLowerCase()||'left'),
      style.firstIndent?'text-indent:'+style.firstIndent+'pt':'',style.italic?'font-style:italic':'',style.bold?'font-weight:bold':'',
      style.underline?'text-decoration:underline':'',style.fontSize?'font-size:'+style.fontSize+'pt':'',

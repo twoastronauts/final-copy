@@ -1,6 +1,6 @@
 {
   "name": "final-copy",
-  "version": "0.1.0-alpha.1",
+  "version": "1.0.0",
   "description": "An independent, local-first screenplay editor for Windows",
   "private": true,
   "license": "GPL-3.0-only",
@@ -81,7 +81,10 @@
     },
     "fileAssociations": [
       {
-        "ext": "fdx",
+        "ext": [
+          "fdx",
+          "fcx"
+        ],
         "name": "Final Draft XML screenplay",
         "role": "Editor"
       },

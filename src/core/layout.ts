@@ -75,8 +75,8 @@ export function paginate(doc:ScreenplayDocument, options:{editing?:boolean}={}):
   if(!options.editing&&(p.kind.startsWith('Outline')||(p.omitted&&p.kind!=='Scene Heading')))continue;
   const style=styleFor(p), x=s.marginLeft+style.left, width=widthFor(p);
   if(p.lockedPage){if(page!.lines.length)newPage(p.lockedPage);else {page!.label=p.lockedPage;lockedBase=p.lockedPage;overflow=0;}}else if((p.pageBreakBefore||style.startsNewPage)&&page!.lines.length)newPage();
-  if(p.dualDialogue&&p.kind==='Character'&&!options.editing){
-   let end=pi;while(end<doc.paragraphs.length&&doc.paragraphs[end].dualDialogue)end++;
+  if(p.dualDialogue&&p.kind==='Character'){
+   let end=pi,cues=0;while(end<doc.paragraphs.length&&doc.paragraphs[end].dualDialogue){if(doc.paragraphs[end].kind==="Character"&&++cues>2)break;end++;}
    const pair=doc.paragraphs.slice(pi,end);const second=pair.findIndex((paragraph,index)=>index>0&&paragraph.kind==='Character');
    if(second>0){
     const gutter=18,colWidth=(w-s.marginLeft-s.marginRight-gutter)/2;const columns=[pair.slice(0,second),pair.slice(second)];

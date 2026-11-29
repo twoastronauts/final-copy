@@ -3,7 +3,7 @@ export type ElementKind = typeof ELEMENTS[number] | (string & {});
 export interface TextMark { from:number; to:number; bold?:boolean; italic?:boolean; underline?:boolean; strike?:boolean; color?:string; font?:string; size?:number; revisionId?:string; }
 export interface Paragraph { id:string; kind:ElementKind; text:string; marks:TextMark[]; sceneNumber?:string; omitted?:boolean; bookmark?:boolean; revisionId?:string; lockedPage?:string; pageBreakBefore?:boolean; dualDialogue?:boolean; alternate?:string[]; summary?:string; image?:string; }
 export interface ScriptNote { id:string; paragraphId:string; text:string; color:string; resolved:boolean; author:string; }
-export interface Beat { id:string; title:string; body:string; x:number; y:number; width:number; color:string; image?:string; sceneId?:string; lane?:number; pageGoal?:number; }
+export interface Beat { id:string; title:string; body:string; x:number; y:number; width:number; color:string; image?:string; sceneId?:string; lane?:number; pageStart?:number; pageGoal?:number; }
 export interface BeatEdge { id:string; from:string; to:string; }
 export interface RevisionSet { id:string; name:string; color:string; symbol:string; date:string; }
 export interface ProductionTag { id:string; paragraphId:string; text:string; category:string; }

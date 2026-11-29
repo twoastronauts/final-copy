@@ -14,3 +14,5 @@
 .screenplay-text p.has-revision {border-right:none;box-shadow:3pt 0 #6c96d1}
 .paginated-editor .paper-header,.paginated-editor .paper-footer {left:var(--paper-left,108pt);right:var(--paper-right,72pt);text-align:right;font:inherit;color:inherit}
 .continuation-label {line-height:var(--script-leading,12pt)}
+
+.screenplay-text p.has-revision::after{color:var(--revision-color,currentColor)}.emoji-grid button{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}

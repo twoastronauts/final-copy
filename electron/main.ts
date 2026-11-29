@@ -35,12 +35,12 @@ function setupIPC(){
  handle('versions:save',(id:unknown,title:unknown,xml:unknown)=>saveVersion(archive,text(id,100),text(title,2048),text(xml)));
  handle('versions:folder',async()=>{await fs.mkdir(archive,{recursive:true});const reason=await shell.openPath(archive);if(reason)throw Error(reason);});
  handle('clipboard:edit',(action:unknown)=>{switch(action){case 'copy':main.webContents.copy();break;case 'cut':main.webContents.cut();break;case 'paste':main.webContents.paste();break;default:throw new Error('Unsupported clipboard action');}});
- handle('file:open',async()=>{const r=await dialog.showOpenDialog(main,{title:'Open screenplay',properties:['openFile'],filters:[{name:'Screenplays',extensions:['fdx','fdxt','fdr','fdt','txt','fountain','rtf','fcf','pdf']},{name:'All files',extensions:['*']}]});return r.canceled?null:readFile(r.filePaths[0]);});
+ handle('file:open',async()=>{const r=await dialog.showOpenDialog(main,{title:'Open screenplay',properties:['openFile'],filters:[{name:'Screenplays',extensions:['fdx','fcx','fdxt','fdr','fdt','txt','fountain','rtf','fcf','pdf']},{name:'All files',extensions:['*']}]});return r.canceled?null:readFile(r.filePaths[0]);});
  handle('file:open-path',async(p:unknown)=>{const filename=path.resolve(text(p,32768));if(!allowedFiles.has(filename)&&!(await recents()).includes(filename))throw new Error('Use the Open dialog to select this file.');return readFile(filename);});
  handle('file:save',async(content:unknown,h?:FileHandle,template=false,name:unknown='Untitled')=>{
   try{const value=text(content);let filename:string;let expected:string|undefined;
-   if(h){filename=path.resolve(text(h.path,32768));if(!allowedFiles.has(filename))throw new Error('Open this file before saving it.');expected=text(h.fingerprint,128);if(!['.fdx','.fdxt'].includes(path.extname(filename).toLowerCase()))h=undefined;}
-   if(!h){const result=await dialog.showSaveDialog(main,{title:template?'Save template':'Save screenplay',defaultPath:`${safeName(text(name,2048))}.${template?'fdxt':'fdx'}`,filters:[{name:template?'Final Draft XML template':'Final Draft XML',extensions:[template?'fdxt':'fdx']}]});if(result.canceled||!result.filePath)return {ok:false,cancelled:true};filename=result.filePath;expected=undefined;}
+   if(h){filename=path.resolve(text(h.path,32768));if(!allowedFiles.has(filename))throw new Error('Open this file before saving it.');expected=text(h.fingerprint,128);if(!['.fdx','.fcx','.fdxt'].includes(path.extname(filename).toLowerCase()))h=undefined;}
+   if(!h){const result=await dialog.showSaveDialog(main,{title:template?'Save template':'Save screenplay',defaultPath:`${safeName(text(name,2048))}.${template?'fdxt':'fdx'}`,filters:[{name:template?'Final Draft XML template':'Final Draft XML',extensions:[template?'fdxt':'fdx']},...template?[]:[{name:'Final Copy screenplay',extensions:['fcx']}]]});if(result.canceled||!result.filePath)return {ok:false,cancelled:true};filename=result.filePath;expected=undefined;}
    const result=await atomicWrite(filename!,value,expected);if(result.conflict)return {ok:false,conflict:true};allowedFiles.add(filename!);await remember(filename!);return {ok:true,handle:{path:filename!,fingerprint:result.fingerprint}};
   }catch(e:any){return {ok:false,error:e.message};}
  });
@@ -81,8 +81,8 @@ function createWindow(){
  main.webContents.on('did-finish-load',()=>{for(const p of pendingFiles.splice(0)){void readFile(p).then(f=>main.webContents.send('file:opened',f)).catch(e=>dialog.showErrorBox('Unable to open screenplay',e.message));}});
 }
 if(!app.requestSingleInstanceLock())app.quit();else{
- pendingFiles=process.argv.slice(1).filter(p=>/\.(fdx|fdxt|fdr|fdt|fountain|txt|rtf|fcf|pdf)$/i.test(p)).map(p=>path.resolve(p));
- app.on('second-instance',(_,argv)=>{main?.show();main?.focus();for(const p of argv.filter(p=>/\.(fdx|fdxt|fdr|fdt)$/i.test(p)))void readFile(path.resolve(p)).then(f=>main.webContents.send('file:opened',f)).catch(e=>dialog.showErrorBox('Unable to open screenplay',e.message));});
+ pendingFiles=process.argv.slice(1).filter(p=>/\.(fdx|fcx|fdxt|fdr|fdt|fountain|txt|rtf|fcf|pdf)$/i.test(p)).map(p=>path.resolve(p));
+ app.on('second-instance',(_,argv)=>{main?.show();main?.focus();for(const p of argv.filter(p=>/\.(fdx|fcx|fdxt|fdr|fdt)$/i.test(p)))void readFile(path.resolve(p)).then(f=>main.webContents.send('file:opened',f)).catch(e=>dialog.showErrorBox('Unable to open screenplay',e.message));});
  app.whenReady().then(()=>{session.defaultSession.setPermissionRequestHandler((_,__,callback)=>callback(false));setupIPC();createWindow();});
  app.on('window-all-closed',()=>app.quit());
 }
