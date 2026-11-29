@@ -1,10 +1,22 @@
 # Final Copy
 
-Final Copy is an independent, GPL-licensed screenplay editor for Windows 11 x64. Start a screenplay, type a scene heading and press Enter to write action. Tab from action to a character cue, then press Enter for dialogue. Try the original **The Last Light** screenplay from the welcome screen.
+## Download Final Copy 1.0.0
 
-Download the [Windows installer and portable ZIP](https://github.com/twoastronauts/final-copy/releases).
+| Your computer | Installer |
+| --- | --- |
+| Windows 11 (64-bit) | **[Download Windows installer (.exe)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-x64.exe)** |
+| Mac with Apple silicon (M-series) | **[Download for Apple silicon (.dmg)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-mac-arm64.dmg)** |
+| Mac with an Intel processor | **[Download for Intel Mac (.dmg)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-mac-x64.dmg)** |
 
-**Windows release 1.0.0.** The Windows manual and official screenplay templates guide development. Exact Final Draft 13 appearance, pagination, production interchange and keyboard behavior across every case remain unverified. See the [compatibility matrix](docs/compatibility.md) and [manual topic inventory](docs/manual-index.md).
+On Windows, run the installer. On Mac, open the disk image and drag Final Copy into Applications. To check your Mac model, choose **Apple menu → About This Mac** and look for **Chip** or **Processor**.
+
+[Windows portable ZIP](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-x64.zip) · [Release notes and checksums](https://github.com/twoastronauts/final-copy/releases/tag/v1.0.0)
+
+## About Final Copy
+
+Final Copy is an independent, GPL-licensed screenplay editor for Windows and macOS. Start a screenplay, type a scene heading and press Enter to write action. Tab from action to a character cue, then press Enter for dialogue. Try the original **The Last Light** screenplay from the welcome screen.
+
+The Windows manual and official screenplay templates guide development. Exact Final Draft 13 appearance, pagination, production interchange and keyboard behavior across every case remain unverified. See the [compatibility matrix](docs/compatibility.md) and [manual topic inventory](docs/manual-index.md).
 
 ![Final Copy screenplay workspace](docs/writing.png)
 
