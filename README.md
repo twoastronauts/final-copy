@@ -1,16 +1,16 @@
 # Final Copy
 
-## Download Final Copy 1.0.0
+## Download Final Copy
 
 | Your computer | Installer |
 | --- | --- |
-| Windows 11 (64-bit) | **[Download Windows installer (.exe)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-x64.exe)** |
+| Windows 11 (64-bit) | **[Download Windows installer (.exe)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.1/Final-Copy-1.0.1-x64.exe)** |
 | Mac with Apple silicon (M-series) | **[Download for Apple silicon (.dmg)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-mac-arm64.dmg)** |
 | Mac with an Intel processor | **[Download for Intel Mac (.dmg)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-mac-x64.dmg)** |
 
 On Windows, run the installer. On Mac, open the disk image and drag Final Copy into Applications. To check your Mac model, choose **Apple menu → About This Mac** and look for **Chip** or **Processor**.
 
-[Windows portable ZIP](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-x64.zip) · [Release notes and checksums](https://github.com/twoastronauts/final-copy/releases/tag/v1.0.0)
+[Windows portable ZIP](https://github.com/twoastronauts/final-copy/releases/download/v1.0.1/Final-Copy-1.0.1-x64.zip) · [Windows release notes and checksums](https://github.com/twoastronauts/final-copy/releases/tag/v1.0.1)
 
 ## About Final Copy
 

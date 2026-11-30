@@ -39,7 +39,13 @@ export function screenplaySpelling(){
      const doc=view.state.doc;
      const occurrences:{word:string;from:number;to:number}[]=[];
      doc.forEach((p,pos)=>{for(const w of screenplayWords(p.textContent))occurrences.push({...w,from:pos+1+w.from,to:pos+1+w.to});});
-     const vocabulary=[...new Set(occurrences.map(w=>w.word))],wrong=new Set<string>();
+     const known=new Set(['cel','mic']);
+     doc.forEach(p=>{
+      if(p.attrs.kind!=='Character')return;
+      const name=p.textContent.replace(/\([^)]*\)/g,'');
+      for(const token of screenplayWords(name))known.add(token.word.toLowerCase());
+     });
+     const vocabulary=[...new Set(occurrences.map(w=>w.word))].filter(word=>!known.has(word.toLowerCase())),wrong=new Set<string>();
      try{for(let i=0;i<vocabulary.length;i+=1024){
       for(const w of await api.checkWords(vocabulary.slice(i,i+1024)))wrong.add(w);
       if(!alive||generation!==generationAtStart)return;
