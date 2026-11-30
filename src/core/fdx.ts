@@ -175,7 +175,7 @@ export function exportFdx(doc:ScreenplayDocument,template=false) {
    if(v)el.setAttribute(k,v);else if(el.hasAttribute(k)&&el.getAttribute(k)!=='No')el.removeAttribute(k);
   }
   if(!sameOrder){
-   if(p.dualDialogue){if(!dual){const outer=d.createElement('Paragraph');body.appendChild(outer);dual=child(outer,'DualDialogue');}dual.appendChild(el);}
+   if(p.dualDialogue){if(!dual||(p.kind==='Character'&&children(dual,'Paragraph').filter(el=>el.getAttribute('Type')==='Character').length>=2)){const outer=d.createElement('Paragraph');body.appendChild(outer);dual=child(outer,'DualDialogue');}dual.appendChild(el);}
    else{dual=undefined;body.appendChild(el);}
   }
  }
