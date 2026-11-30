@@ -23,6 +23,7 @@ export interface RecoveryEntry { id:string; title:string; updatedAt:string; docu
 export interface SaveResult { ok:boolean; cancelled?:boolean; conflict?:boolean; error?:string; handle?:FileHandle; }
 export interface SavedVersion {documentId:string; filename:string; title:string; savedAt:string}
 export interface DesktopAPI {
+ checkWords(words:string[]):Promise<string[]>;spellingMenu(word:string):Promise<string|null>;
  saveVersion(id:string,title:string,xml:string):Promise<SavedVersion>; listVersions(id?:string):Promise<SavedVersion[]>; readVersion(id:string,filename:string):Promise<string>; showVersions():Promise<void>;
  editClipboard(action:'cut'|'copy'|'paste'):Promise<void>;
  open():Promise<OpenedFile|null>; openPath(path:string):Promise<OpenedFile>; save(content:string,handle?:FileHandle,template?:boolean,name?:string):Promise<SaveResult>;

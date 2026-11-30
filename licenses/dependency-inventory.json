@@ -27,6 +27,24 @@
     ]
   },
   {
+    "name": "dictionary-en",
+    "version": "4.0.0",
+    "license": "(MIT AND BSD)",
+    "repository": "https://github.com/wooorm/dictionaries/tree/main/dictionaries/en",
+    "licenseFiles": [
+      "licenses/dependencies/dictionary-en-4.0.0-license"
+    ]
+  },
+  {
+    "name": "is-buffer",
+    "version": "2.0.5",
+    "license": "MIT",
+    "repository": "git://github.com/feross/is-buffer.git",
+    "licenseFiles": [
+      "licenses/dependencies/is-buffer-2.0.5-LICENSE"
+    ]
+  },
+  {
     "name": "isomorphic.js",
     "version": "0.2.5",
     "license": "MIT",
@@ -51,6 +69,15 @@
     "repository": "https://github.com/lucide-icons/lucide.git",
     "licenseFiles": [
       "licenses/dependencies/lucide-react-0.468.0-LICENSE"
+    ]
+  },
+  {
+    "name": "nspell",
+    "version": "2.1.5",
+    "license": "MIT",
+    "repository": "wooorm/nspell",
+    "licenseFiles": [
+      "licenses/dependencies/nspell-2.1.5-license"
     ]
   },
   {

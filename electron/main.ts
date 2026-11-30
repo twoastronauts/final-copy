@@ -1,6 +1,7 @@
 import {app,BrowserWindow,dialog,ipcMain,Menu,session,shell} from 'electron';
 import {promises as fs} from 'node:fs';
 import path from 'node:path';
+import nspell from 'nspell';
 import {pathToFileURL} from 'node:url';
 import type {FileHandle,OpenedFile,RecoveryEntry} from '../src/core/types';
 import {listVersions,readVersion,saveVersion} from './versions';
@@ -30,6 +31,19 @@ async function readFile(p:string):Promise<OpenedFile>{
 function handle(channel:string,handler:(...args:any[])=>unknown){ipcMain.handle(channel,(event,...args)=>{if(event.sender!==main.webContents||event.senderFrame!==main.webContents.mainFrame)throw new Error('Untrusted IPC sender');return handler(...args);});}
 function setupIPC(){
  const archive=dataPath('Versions');
+ let loaded:Promise<ReturnType<typeof nspell>>|undefined;
+ const dictionary=()=>loaded??=Promise.all(['aff','dic'].map(ext=>fs.readFile(path.join(app.getAppPath(),'node_modules','dictionary-en','index.'+ext)))).then(async ([aff,dic])=>{
+  const checker=nspell(aff,dic);
+  for(const w of (await fs.readFile(dataPath('screenplay-dictionary.txt'),'utf8').catch(()=>'' )).split(/\r?\n/))if(w)checker.add(w);
+  return checker;
+ });
+ handle('spell:words',async (words:unknown)=>{if(!Array.isArray(words)||words.length>1024)throw Error('Invalid words');const checker=await dictionary();return words.filter(w=>!checker.correct(text(w,512)));});
+ handle('spell:menu',async(input:unknown)=>{const word=text(input,512);if(!/^[\p{L}\p{M}'’]+$/u.test(word))throw Error('Invalid word');const checker=await dictionary();return new Promise<string|null>(resolve=>{
+  let choice:string|null=null;
+  const items:Electron.MenuItemConstructorOptions[]=checker.suggest(word).slice(0,7).map(value=>text(value,512)).map(label=>({label,click:()=>{choice=label;}}));
+  items.push({label:'Add to dictionary',click:()=>{checker.add(word);choice='';void fs.appendFile(dataPath('screenplay-dictionary.txt'),word+'\n').catch(()=>{});}});
+  Menu.buildFromTemplate(items).popup({window:main,callback:()=>setTimeout(()=>resolve(choice),0)});
+ });});
  handle('versions:list',(id?:unknown)=>listVersions(archive,id===undefined?undefined:text(id,100)));
  handle('versions:read',(id:unknown,n:unknown)=>readVersion(archive,text(id,100),text(n,220)));
  handle('versions:save',(id:unknown,title:unknown,xml:unknown)=>saveVersion(archive,text(id,100),text(title,2048),text(xml)));

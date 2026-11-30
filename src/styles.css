@@ -16,3 +16,5 @@
 .continuation-label {line-height:var(--script-leading,12pt)}
 
 .screenplay-text p.has-revision::after{color:var(--revision-color,currentColor)}.emoji-grid button{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+
+.script-misspelling{text-decoration:underline wavy #d33030;text-decoration-skip-ink:none;text-underline-offset:2px}

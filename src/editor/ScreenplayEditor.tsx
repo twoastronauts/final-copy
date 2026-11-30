@@ -3,6 +3,7 @@ import {Schema,Node as PMNode,Fragment,Slice} from 'prosemirror-model';
 import {EditorState,TextSelection,Plugin} from 'prosemirror-state';
 import {EditorView} from 'prosemirror-view';
 import {keymap} from 'prosemirror-keymap';
+import {screenplaySpelling} from './spelling';
 import {history,undo,redo,closeHistory} from 'prosemirror-history';
 import {baseKeymap,toggleMark} from 'prosemirror-commands';
 import {Paragraph,ScreenplayDocument,TextMark} from '../core/types';
@@ -120,10 +121,10 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
    dispatch?.(state.tr.setSelection(TextSelection.create(state.doc,extend?state.selection.anchor:pos,pos)).scrollIntoView());
    return true;
   };
-  const plugins=[history(),keymap({'Mod-End':boundary(true,false),'Mod-Home':boundary(false,false),'Mod-Shift-End':boundary(true,true),'Mod-Shift-Home':boundary(false,true),'Mod-z':undo,'Mod-y':redo,'Mod-Shift-z':redo,'Mod-b':toggleMark(schema.marks.bold),'Mod-i':toggleMark(schema.marks.italic),'Mod-u':toggleMark(schema.marks.underline)}),keymap(baseKeymap),decorations,ids];
+  const plugins=[...(window.desktop?.checkWords?[screenplaySpelling()]:[]),history(),keymap({'Mod-End':boundary(true,false),'Mod-Home':boundary(false,false),'Mod-Shift-End':boundary(true,true),'Mod-Shift-Home':boundary(false,true),'Mod-z':undo,'Mod-y':redo,'Mod-Shift-z':redo,'Mod-b':toggleMark(schema.marks.bold),'Mod-i':toggleMark(schema.marks.italic),'Mod-u':toggleMark(schema.marks.underline)}),keymap(baseKeymap),decorations,ids];
   const view=new EditorView(host.current,{
    state:previous?.state.reconfigure({plugins}) || EditorState.create({schema,doc:toDoc(doc.paragraphs),plugins}),
-   attributes:{class:'screenplay-text',role:'textbox','aria-label':'Screenplay editor','aria-multiline':'true',spellcheck:'true'},
+   attributes:{class:'screenplay-text',role:'textbox','aria-label':'Screenplay editor','aria-multiline':'true',spellcheck:window.desktop?.checkWords?'false':'true'},
    handleKeyDown:(_view,event)=>menu.key(event),
    handleTextInput(v,from,to,text){
     if(v.composing || compositionStart!==undefined)return false;
