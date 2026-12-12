@@ -13,9 +13,11 @@ const colors = [
   "#d0d6bc",
 ];
 export function Board({
+  fitWidth,
   document: doc,
   onChange,
 }: {
+  fitWidth?:number;
   document: ScreenplayDocument;
   onChange: (recipe: (d: ScreenplayDocument) => void) => void;
 }) {
@@ -25,7 +27,7 @@ export function Board({
   const input = useRef<HTMLInputElement>(null);
   const [zoom, setZoom] = useState(100),
     [snap, setSnap] = useState(true);
-  const scale = zoom / 100;
+  const scale = zoom / 100 * (fitWidth ? Math.min(1,Math.max(.12,(fitWidth-22)/Math.max(320,...doc.beats.map(b=>b.x+b.width+20)))):1);
   const grid = (x: number) =>
     Math.max(0, Math.round(x / (snap ? 20 : 1)) * (snap ? 20 : 1));
   const scroll = useRef<HTMLDivElement>(null);
@@ -178,7 +180,7 @@ export function Board({
           value={zoom}
           onChange={(e) => setZoom(Number(e.target.value))}
         />
-        <output>{zoom}%</output>
+        <output>{Math.round(scale*100)}%</output>
       </div>
       <div className="board-scroll" ref={scroll}>
         <div

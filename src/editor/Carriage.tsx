@@ -5,7 +5,46 @@ import "./carriage.css";
 function strike(ctx: AudioContext, key: string) {
   const now = ctx.currentTime;
   const pitch = 0.94 + Math.random() * 0.12;
-  if (key === "Enter") return;
+  if (key === "Enter") {
+    // The metal bell has inharmonic partials and a short hammer impact.
+    for (const [hz, level, tail] of [
+      [1570, 0.09, 1.15],
+      [1582, 0.036, 0.83],
+      [3330, 0.032, 0.55],
+      [4860, 0.014, 0.29],
+    ]) {
+      const tone = ctx.createOscillator(),
+        volume = ctx.createGain();
+      tone.frequency.value = hz;
+      volume.gain.setValueAtTime(0.0001, now);
+      volume.gain.exponentialRampToValueAtTime(level, now + 0.002);
+      volume.gain.exponentialRampToValueAtTime(0.0001, now + tail);
+      tone.connect(volume).connect(ctx.destination);
+      tone.start(now);
+      tone.stop(now + tail);
+    }
+    const hit = ctx.createBuffer(
+      1,
+      Math.floor(ctx.sampleRate * 0.055),
+      ctx.sampleRate,
+    );
+    const samples = hit.getChannelData(0);
+    for (let i = 0; i < samples.length; i++)
+      samples[i] = (Math.random() * 2 - 1) * 0.36 * (1 - i / samples.length);
+    const hammer = ctx.createBufferSource(),
+      filter = ctx.createBiquadFilter(),
+      volume = ctx.createGain();
+    hammer.buffer = hit;
+    filter.type = "bandpass";
+    filter.frequency.value = 760;
+    filter.Q.value = 8;
+    volume.gain.setValueAtTime(0.0001, now);
+    volume.gain.exponentialRampToValueAtTime(0.112, now + 0.004);
+    volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+    hammer.connect(filter).connect(volume).connect(ctx.destination);
+    hammer.start(now);
+    return;
+  }
   const space = key === " ";
   function impact(
     delay: number,
@@ -118,7 +157,10 @@ export function Carriage({
     function keydown(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing)
         return;
-      if (event.key.length === 1 || ["Backspace", "Tab"].includes(event.key))
+      if (
+        event.key.length === 1 ||
+        ["Enter", "Backspace", "Tab"].includes(event.key)
+      )
         play(event.key);
       refresh();
     }
@@ -157,9 +199,12 @@ export function Carriage({
   }, [editor]);
   return (
     <div ref={root} className="type-carriage" aria-hidden="true" hidden>
-      <div className="type-light" />
+      <div className="type-light">
+        <div className="type-beam" />
+      </div>
       <div className="type-rail">
         <div className="type-head">
+          <span className="head-face" />
           <i />
           <b />
           <i />
