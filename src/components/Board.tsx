@@ -1,12 +1,374 @@
-import React,{useRef,useState} from 'react';
-import {Plus,Image,Link2,Trash2,Unlink} from 'lucide-react';
-import type {Beat,ScreenplayDocument} from '../core/types';
-import {uid} from '../core/model';
-import {BeatDialog} from './BeatDialog';
-import {beatType,beginDrag,dragItem,allowBeatDrop,goalLabel} from './beat-goals';
-const colors=['#e8d49a','#b8d4d0','#c8bce0','#e5b5b0','#b9c9e2','#d0d6bc'];
-export function Board({document:doc,onChange}:{document:ScreenplayDocument;onChange:(recipe:(d:ScreenplayDocument)=>void)=>void}){const [selected,setSelected]=useState(''),[editing,setEditing]=useState<Beat|null>(null),[linking,setLinking]=useState(false);const input=useRef<HTMLInputElement>(null);
- const add=()=>{const b:Beat={id:uid(),title:'New beat',body:'',x:70+(doc.beats.length%4)*270,y:60+Math.floor(doc.beats.length/4)*220,width:240,color:colors[doc.beats.length%colors.length]};onChange(d=>d.beats.push(b));setEditing(b);};
- const select=(id:string)=>{if(linking&&selected&&selected!==id){onChange(d=>d.edges.push({id:uid(),from:selected,to:id}));setLinking(false);}setSelected(id);};
- return <div className="board-view"><div className="board-toolbar"><span><strong>Beat Board</strong><small>{doc.beats.length} beats · drag to arrange · double-click to edit</small></span><button onClick={add}><Plus size={16}/>New beat</button><button onClick={()=>input.current?.click()}><Image size={16}/>Image</button><button className={linking?'active':''} disabled={!selected} onClick={()=>setLinking(!linking)}><Link2 size={16}/>{linking?'Choose destination':'Connect'}</button><button disabled={!selected} onClick={()=>onChange(d=>{d.edges=d.edges.filter(e=>e.from!==selected&&e.to!==selected);})}><Unlink size={16}/>Unlink</button><button disabled={!selected} onClick={()=>{onChange(d=>{d.beats=d.beats.filter(b=>b.id!==selected);d.edges=d.edges.filter(e=>e.from!==selected&&e.to!==selected);});setSelected('');}}><Trash2 size={16}/></button></div><div className="board-scroll"><div className="beat-canvas" style={{minWidth:Math.max(1200,...doc.beats.map(b=>b.x+b.width+100)),minHeight:Math.max(900,...doc.beats.map(b=>b.y+300))}} onDragOver={e=>allowBeatDrop(e)} onDrop={e=>{const item=dragItem(e.dataTransfer,beatType,doc.id);if(!item)return;e.preventDefault();const box=e.currentTarget.getBoundingClientRect();onChange(d=>{const beat=d.beats.find(b=>b.id===item.id);if(beat){beat.x=Math.max(0,e.clientX-box.left-(item.x||0));beat.y=Math.max(0,e.clientY-box.top-(item.y||0));}});}}><svg className="flow-lines"><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#657879"/></marker></defs>{doc.edges.map(edge=>{const a=doc.beats.find(b=>b.id===edge.from),b=doc.beats.find(b=>b.id===edge.to);return a&&b?<path key={edge.id} d={`M ${a.x+a.width} ${a.y+80} C ${a.x+a.width+70} ${a.y+80},${b.x-70} ${b.y+80},${b.x} ${b.y+80}`} markerEnd="url(#arrow)"/>:null;})}</svg>{doc.beats.map(b=><article key={b.id} className={'beat '+(selected===b.id?'selected':'')} style={{left:b.x,top:b.y,width:b.width,background:b.color}} onClick={()=>select(b.id)} onDoubleClick={()=>setEditing({...b})}><header draggable onDragStart={e=>{const box=e.currentTarget.getBoundingClientRect();beginDrag(e.dataTransfer,beatType,{doc:doc.id,id:b.id,x:e.clientX-box.left,y:e.clientY-box.top});select(b.id);}}><span className="beat-dot"/><strong>{b.title}</strong></header>{b.image?<img src={b.image} alt={b.title}/>:<p>{b.body||'Double-click to write a story beat…'}</p>}<footer draggable title="Drag to an outline lane or script page" onDragStart={e=>beginDrag(e.dataTransfer,beatType,{doc:doc.id,id:b.id})}>{b.pageGoal?`Goal ${goalLabel(b)}`:'No page goal'}<span>Lane {(b.lane||0)+1}</span></footer></article>)}{!doc.beats.length&&<div className="board-empty"><h2>Make room for an idea.</h2><p>Arrange beats, connect moments, and find the shape of your story.</p><button className="primary" onClick={add}><Plus size={16}/>Create your first beat</button></div>}</div></div><input ref={input} type="file" hidden accept="image/png,image/jpeg,image/gif,image/webp" onChange={e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>5*1024*1024){alert('Choose an image smaller than 5 MB.');return;}const reader=new FileReader();reader.onload=()=>onChange(d=>d.beats.push({id:uid(),title:file.name,body:'',image:String(reader.result),x:60,y:60,width:260,color:colors[1]}));reader.readAsDataURL(file);e.target.value='';}}/>{editing&&<BeatDialog beat={editing} doc={doc} change={onChange} close={()=>setEditing(null)}/>}</div>;
+import React, { useRef, useState } from "react";
+import { Plus, Image, Link2, Trash2, Unlink } from "lucide-react";
+import type { Beat, ScreenplayDocument } from "../core/types";
+import { uid } from "../core/model";
+import { BeatDialog } from "./BeatDialog";
+import {
+  beatType,
+  beginDrag,
+  dragItem,
+  allowBeatDrop,
+  goalLabel,
+} from "./beat-goals";
+const colors = [
+  "#e8d49a",
+  "#b8d4d0",
+  "#c8bce0",
+  "#e5b5b0",
+  "#b9c9e2",
+  "#d0d6bc",
+];
+export function Board({
+  document: doc,
+  onChange,
+}: {
+  document: ScreenplayDocument;
+  onChange: (recipe: (d: ScreenplayDocument) => void) => void;
+}) {
+  const [selected, setSelected] = useState(""),
+    [editing, setEditing] = useState<Beat | null>(null),
+    [linking, setLinking] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const [zoom, setZoom] = useState(100),
+    [snap, setSnap] = useState(true);
+  const scale = zoom / 100;
+  const grid = (x: number) =>
+    Math.max(0, Math.round(x / (snap ? 20 : 1)) * (snap ? 20 : 1));
+  const scroll = useRef<HTMLDivElement>(null);
+  function add(
+    x = (scroll.current?.scrollLeft || 0) / scale + 40,
+    y = (scroll.current?.scrollTop || 0) / scale + 40,
+  ) {
+    const beat: Beat = {
+      id: uid(),
+      title: "New beat",
+      body: "",
+      x: grid(x),
+      y: grid(y),
+      width: 240,
+      color: "#ffffff",
+    };
+    while (doc.beats.some((b) => b.x === beat.x && b.y === beat.y)) {
+      beat.x += 20;
+      beat.y += 20;
+    }
+    setEditing(beat);
+  }
+  function remove() {
+    if (!selected) return;
+    onChange((d) => {
+      d.beats = d.beats.filter((b) => b.id !== selected);
+      d.edges = d.edges.filter((e) => e.from !== selected && e.to !== selected);
+    });
+    setSelected("");
+    setLinking(false);
+  }
+  const select = (id: string) => {
+    if (linking && selected && selected !== id) {
+      onChange((d) => d.edges.push({ id: uid(), from: selected, to: id }));
+      setLinking(false);
+    }
+    setSelected(id);
+  };
+  return (
+    <div
+      className="board-view"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (editing || e.target instanceof HTMLInputElement) return;
+        if (e.ctrlKey && e.key === "Enter") {
+          e.preventDefault();
+          add();
+        }
+        if (e.key === "Delete") remove();
+        if (e.key === "Escape") {
+          setSelected("");
+          setLinking(false);
+        }
+        if (selected && e.key.startsWith("Arrow")) {
+          e.preventDefault();
+          const step = e.shiftKey ? 1 : 20;
+          onChange((d) => {
+            const b = d.beats.find((b) => b.id === selected);
+            if (b) {
+              b.x = Math.max(
+                0,
+                b.x +
+                  step * Number(e.key === "ArrowRight") -
+                  step * Number(e.key === "ArrowLeft"),
+              );
+              b.y = Math.max(
+                0,
+                b.y +
+                  step * Number(e.key === "ArrowDown") -
+                  step * Number(e.key === "ArrowUp"),
+              );
+            }
+          });
+        }
+      }}
+    >
+      <div className="board-toolbar">
+        <span>
+          <strong>Beat Board</strong>
+          <small>
+            {doc.beats.length} beats · Double-click the grid to add a beat
+          </small>
+        </span>
+        <button onClick={() => add()}>
+          <Plus size={16} />
+          New beat
+        </button>
+        <button onClick={() => input.current?.click()}>
+          <Image size={16} />
+          Image
+        </button>
+        <button
+          className={linking ? "active" : ""}
+          disabled={!selected}
+          onClick={() => setLinking(!linking)}
+        >
+          <Link2 size={16} />
+          {linking ? "Choose destination" : "Connect"}
+        </button>
+        <button
+          disabled={!selected}
+          onClick={() =>
+            onChange((d) => {
+              d.edges = d.edges.filter(
+                (e) => e.from !== selected && e.to !== selected,
+              );
+            })
+          }
+        >
+          <Unlink size={16} />
+          Unlink
+        </button>
+        <button disabled={!selected} aria-label="Delete beat" onClick={remove}>
+          <Trash2 size={16} />
+        </button>
+        <button
+          aria-pressed={snap}
+          className={snap ? "active" : ""}
+          onClick={() => setSnap(!snap)}
+        >
+          Snap to grid
+        </button>
+        <input
+          type="color"
+          title="Selected beat color"
+          aria-label="Selected beat color"
+          disabled={!selected}
+          value={doc.beats.find((b) => b.id === selected)?.color || "#ffffff"}
+          onChange={(e) => {
+            const color = e.target.value;
+            onChange((d) => {
+              const beat = d.beats.find((b) => b.id === selected);
+              if (beat) beat.color = color;
+            });
+          }}
+        />
+        <input
+          aria-label="Board zoom"
+          type="range"
+          min="35"
+          max="175"
+          step="5"
+          value={zoom}
+          onChange={(e) => setZoom(Number(e.target.value))}
+        />
+        <output>{zoom}%</output>
+      </div>
+      <div className="board-scroll" ref={scroll}>
+        <div
+          className="beat-canvas"
+          tabIndex={-1}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setSelected("");
+              setLinking(false);
+            }
+          }}
+          onDoubleClick={(e) => {
+            if (e.target !== e.currentTarget) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            add(
+              (e.clientX - rect.left) / scale,
+              (e.clientY - rect.top) / scale,
+            );
+          }}
+          style={{
+            zoom: scale,
+            minWidth: Math.max(
+              2400,
+              ...doc.beats.map((b) => b.x + b.width + 500),
+            ),
+            minHeight: Math.max(1800, ...doc.beats.map((b) => b.y + 600)),
+          }}
+          onDragOver={(e) => allowBeatDrop(e)}
+          onDrop={(e) => {
+            const item = dragItem(e.dataTransfer, beatType, doc.id);
+            if (!item) return;
+            e.preventDefault();
+            const box = e.currentTarget.getBoundingClientRect();
+            onChange((d) => {
+              const beat = d.beats.find((b) => b.id === item.id);
+              if (beat) {
+                beat.x = grid((e.clientX - box.left) / scale - (item.x || 0));
+                beat.y = grid((e.clientY - box.top) / scale - (item.y || 0));
+              }
+            });
+          }}
+        >
+          <svg className="flow-lines">
+            <defs>
+              <marker
+                id="arrow"
+                markerWidth="10"
+                markerHeight="10"
+                refX="9"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0,0 L0,6 L9,3 z" fill="#657879" />
+              </marker>
+            </defs>
+            {doc.edges.map((edge) => {
+              const a = doc.beats.find((b) => b.id === edge.from),
+                b = doc.beats.find((b) => b.id === edge.to);
+              return a && b ? (
+                <path
+                  key={edge.id}
+                  d={`M ${a.x + a.width} ${a.y + 80} C ${a.x + a.width + 70} ${a.y + 80},${b.x - 70} ${b.y + 80},${b.x} ${b.y + 80}`}
+                  markerEnd="url(#arrow)"
+                />
+              ) : null;
+            })}
+          </svg>
+          {doc.beats.map((b) => (
+            <article
+              key={b.id}
+              className={"beat " + (selected === b.id ? "selected" : "")}
+              style={{
+                left: b.x,
+                top: b.y,
+                width: b.width,
+                background: b.color,
+              }}
+              tabIndex={0}
+              draggable
+              onDragStart={(e) => {
+                const box = e.currentTarget.getBoundingClientRect();
+                beginDrag(e.dataTransfer, beatType, {
+                  doc: doc.id,
+                  id: b.id,
+                  x: (e.clientX - box.left) / scale,
+                  y: (e.clientY - box.top) / scale,
+                });
+                setSelected(b.id);
+              }}
+              onClick={(e) => {
+                e.currentTarget.focus({ preventScroll: true });
+                select(b.id);
+              }}
+              onDoubleClick={() => setEditing({ ...b })}
+            >
+              <header>
+                <strong>{b.title}</strong>
+                {goalLabel(b) && <em>Goal {goalLabel(b)}</em>}
+              </header>
+              {b.image ? (
+                <img draggable={false} src={b.image} alt={b.title} />
+              ) : (
+                <p>{b.body || "Double-click to write a story beat…"}</p>
+              )}
+              <div
+                className="beat-resize"
+                title="Drag to resize"
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const card = e.currentTarget.parentElement!,
+                    start = e.clientX;
+                  const move = (ev: PointerEvent) => {
+                    card.style.width =
+                      Math.min(
+                        2400,
+                        Math.max(
+                          100,
+                          grid(b.width + (ev.clientX - start) / scale),
+                        ),
+                      ) + "px";
+                  };
+                  const finish = () => {
+                    window.removeEventListener("pointermove", move);
+                    window.removeEventListener("pointerup", finish);
+                    window.removeEventListener("pointercancel", finish);
+                    onChange((d) => {
+                      const beat = d.beats.find((v) => v.id === b.id);
+                      if (beat) beat.width = card.offsetWidth;
+                    });
+                  };
+                  window.addEventListener("pointermove", move);
+                  window.addEventListener("pointerup", finish);
+                  window.addEventListener("pointercancel", finish);
+                }}
+              />
+            </article>
+          ))}
+          {!doc.beats.length && (
+            <div className="board-empty">
+              <h2>Make room for an idea.</h2>
+              <p>
+                Arrange beats, connect moments, and find the shape of your
+                story.
+              </p>
+              <button className="primary" onClick={() => add()}>
+                <Plus size={16} />
+                Create your first beat
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+      <input
+        ref={input}
+        type="file"
+        hidden
+        accept="image/png,image/jpeg,image/gif,image/webp"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          if (file.size > 5 * 1024 * 1024) {
+            alert("Choose an image smaller than 5 MB.");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () =>
+            onChange((d) =>
+              d.beats.push({
+                id: uid(),
+                title: file.name,
+                body: "",
+                image: String(reader.result),
+                x: 60,
+                y: 60,
+                width: 260,
+                color: colors[1],
+              }),
+            );
+          reader.readAsDataURL(file);
+          e.target.value = "";
+        }}
+      />
+      {editing && (
+        <BeatDialog
+          beat={editing}
+          doc={doc}
+          change={onChange}
+          close={() => setEditing(null)}
+        />
+      )}
+    </div>
+  );
 }
