@@ -1,3 +1,4 @@
+import {Carriage} from './Carriage';
 import React, {forwardRef,useEffect,useImperativeHandle,useRef,useMemo} from 'react';
 import {Schema,Node as PMNode,Fragment,Slice} from 'prosemirror-model';
 import {EditorState,TextSelection,Plugin} from 'prosemirror-state';
@@ -244,7 +245,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
     <div className="paper-header">{i>0||s.headerFirstPage?fieldText(s.header,page.label):''}</div>
     <div className="paper-footer">{i>0||s.footerFirstPage!==false?fieldText(s.footer,page.label):''}</div>
    </div>)}</div>
-   <div ref={host} className="editor-content"/>
+   <div ref={host} className="editor-content"/>{typewriter&&<Carriage editor={viewRef}/>}
   </div>
  </div>;
 });

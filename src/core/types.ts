@@ -1,4 +1,4 @@
-export const ELEMENTS = ['Scene Heading','Action','Character','Parenthetical','Dialogue','Transition','Shot','General','Act','Outline 1','Outline 2','Cast List','New Act','Sequence','End of Act','Summary','Outline 3','Note'] as const;
+export const ELEMENTS = ['Scene Heading','Action','Character','Parenthetical','Dialogue','Transition','Shot','General','Act','Outline 1','Outline 2','Cast List','New Act','Sequence','End of Act','Summary','Outline 3','Outline 4','Outline Body','Note'] as const;
 export type ElementKind = typeof ELEMENTS[number] | (string & {});
 export interface TextMark { from:number; to:number; bold?:boolean; italic?:boolean; underline?:boolean; strike?:boolean; color?:string; font?:string; size?:number; revisionId?:string; }
 export interface Paragraph { id:string; kind:ElementKind; text:string; marks:TextMark[]; sceneNumber?:string; omitted?:boolean; bookmark?:boolean; revisionId?:string; lockedPage?:string; pageBreakBefore?:boolean; dualDialogue?:boolean; alternate?:string[]; summary?:string; image?:string; }

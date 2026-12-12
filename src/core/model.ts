@@ -19,6 +19,8 @@ export function defaultSettings():DocumentSettings {
   'Cast List':style(0,0,0,true,'Action','Action'), 'New Act':actStyle, Act:{...actStyle},
   Sequence:style(-18,0,24,true,'Scene Heading','Scene Heading',{bold:true,underline:true}),
   'End of Act':style(-36,0,24,true,'New Act','New Act',{alignment:'Center',bold:true,underline:true}),
+  'Outline Body':style(-18,0,0,false,'Outline Body','Outline 1'),
+  'Outline 4':style(8.64,0,12,false,'Outline Body','Outline Body'),
   Summary:style(-45,0,12,false,'Summary','Outline 1'),
   'Outline 1':style(-45,0,16,false,'Summary','Outline 2',{bold:true,fontSize:16}),
   'Outline 2':style(-27,0,14,false,'Summary','Outline 3',{bold:true,fontSize:14}),
