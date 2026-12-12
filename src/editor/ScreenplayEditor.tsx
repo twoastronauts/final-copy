@@ -83,6 +83,26 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
    const v=viewRef.current;if(!v)return;
    if(name==='undo')undo(v.state,v.dispatch);
    else if(name==='redo')redo(v.state,v.dispatch);
+   else if(name==='sprint-break'){
+    // Keep selected text intact and resume writing at the end of the selection.
+    const tr=v.state.tr, {$to}=tr.selection, node=$to.parent;
+    const pos=$to.pos, attrs=node.attrs;
+    let target=pos;
+    if($to.parentOffset===0 && node.content.size){
+     // Keep the existing paragraph ID, scene number and links with the text.
+     if(!$to.before()){
+      tr.insert(0,node.type.create({id:crypto.randomUUID(),kind:'Action',meta:{}}));
+      target+=2;
+     }
+     tr.setNodeMarkup(target-1,undefined,{...attrs,meta:{...attrs.meta,pageBreakBefore:true}});
+    }else{
+     const next=propsRef.current.script.settings.elements[attrs.kind]?.next;
+     const kind=node.content.size && $to.parentOffset===node.content.size ? next || 'Action' : attrs.kind;
+     tr.split(pos,1,[{type:node.type,attrs:{id:crypto.randomUUID(),kind,meta:{pageBreakBefore:true}}}]);
+     target+=2;
+    }
+    v.dispatch(tr.setSelection(TextSelection.create(tr.doc,target)).scrollIntoView());
+   }
    else if(schema.marks[name])toggleMark(schema.marks[name])(v.state,v.dispatch);
    else if(name==='select-all')v.dispatch(v.state.tr.setSelection(TextSelection.create(v.state.doc,1,v.state.doc.content.size-1)));
    v.focus();

@@ -11,6 +11,7 @@ export interface Sprint {
   due: number;
   startPages: number;
   automatic: boolean;
+  autoBreak: boolean;
   finished?: number;
 }
 export function timeLabel(ms: number) {
@@ -58,6 +59,7 @@ export function SprintSetup({
   const [count, setCount] = useState(
     String(editing ? editing.total - editing.done : 3),
   );
+  const [autoBreak, setAutoBreak] = useState(editing?.autoBreak ?? false);
   const [auto, setAuto] = useState(editing?.automatic ?? true);
   const [minutes, setMinutes] = useState("25");
   const [duration, setDuration] = useState(false);
@@ -96,6 +98,7 @@ export function SprintSetup({
             done,
             due: start + (end - start) / Number(count),
             automatic: auto,
+            autoBreak,
             startPages: pages - done,
           });
         }}
@@ -151,6 +154,10 @@ export function SprintSetup({
           />{" "}
           Advance when the script gains a page
         </label>
+        <label className="sprint-auto">
+          <input type="checkbox" checked={autoBreak} onChange={e => setAutoBreak(e.target.checked)} />
+          Auto-break to next page
+        </label>
         <div className="sprint-estimate">
           {valid ? (
             <>
@@ -176,11 +183,13 @@ export function SprintClock({
   s,
   edit,
   save,
+  pageBreak,
   stop,
 }: {
   s: Sprint;
   edit: () => void;
   save: (s: Sprint) => void;
+  pageBreak: () => void;
   stop: () => void;
 }) {
   const [clock, setClock] = useState(Date.now);
@@ -244,9 +253,20 @@ export function SprintClock({
                 <b>{timeLabel(average)} / page</b>
               </div>
             )}
+            {remaining > 1 && (
+              <label className="sprint-auto">
+                <input type="checkbox" checked={s.autoBreak}
+                  onChange={e => save({...s, autoBreak: e.target.checked})} />
+                Auto-break to next page
+              </label>
+            )}
             <button
               className="sprint-next"
-              onClick={() => save(advance(s, s.done + 1, Date.now()))}
+              onMouseDown={e => e.preventDefault()}
+              onClick={() => {
+                if (remaining > 1 && s.autoBreak) pageBreak();
+                save(advance(s, s.done + 1, Date.now()));
+              }}
             >
               <Check size={15} />{" "}
               {remaining === 1 ? "Finish sprint" : "Page done"}

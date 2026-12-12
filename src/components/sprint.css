@@ -22,3 +22,4 @@
 .sprint-estimate strong{font-size:18px;font-variant-numeric:tabular-nums}
 @media(max-height:720px){.sprint-rail{padding-top:8px}.sprint-clock .sprint-label{margin-top:6px}}
 @media print{.sprint-rail{display:none}}
+.sprint-clock .sprint-auto{margin-top:12px;font-size:11px;cursor:pointer}.sprint-clock .sprint-auto input{margin:0;accent-color:#355d4d}
