@@ -7,3 +7,8 @@
 .type-head b{width:14px;height:7px;margin-top:-9px;border:1px solid #786d53;border-radius:3px;background:linear-gradient(#fffde0,#f4d884 45%,#75634e 51%,#333);box-shadow:0 -3px 9px #ffe1a4}
 .workspace-scroll:has(.type-carriage){padding-block:38vh}
 @media print{.type-carriage{display:none}}
+.lamp-surface{display:none}
+.type-carriage.lit{background:#a8afbb}
+.theme-dark .type-carriage.lit,.theme-midnight .type-carriage.lit{background:#2e333d}
+.type-carriage.lit .lamp-surface{display:block;position:absolute;width:100%;height:768px;top:calc(var(--cy) - 569px);left:0}
+.type-carriage.lit .type-light,.type-carriage.lit .type-rail{visibility:hidden}

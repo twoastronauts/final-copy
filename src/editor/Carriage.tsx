@@ -1,3 +1,4 @@
+import { createLamp } from "./lamp";
 import { useLayoutEffect, useRef } from "react";
 import type { EditorView } from "prosemirror-view";
 import "./carriage.css";
@@ -104,6 +105,20 @@ export function Carriage({
       frame = 0,
       disposed = false;
     const head = layer.querySelector<HTMLElement>(".type-head")!;
+    const canvas = layer.querySelector("canvas")!;
+    let lamp = createLamp(canvas);
+    let lastStrike = -1000;
+    function lost(event: Event) {
+      event.preventDefault();
+      layer.classList.remove("lit");
+      lamp = undefined;
+    }
+    function restored() {
+      lamp = createLamp(canvas);
+      refresh();
+    }
+    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", restored);
     function locate() {
       frame = 0;
       const view = editor.current;
@@ -127,6 +142,19 @@ export function Carriage({
         centered = true;
       }
       layer.hidden = false;
+      if (lamp) {
+        const age = performance.now() - lastStrike;
+        const kick = age < 85 ? 2.3 * Math.sin((Math.PI * age) / 85) : 0;
+        lamp.draw(
+          (caret.left - bounds.left) / scale,
+          paper.offsetWidth,
+          scale,
+          !paper.closest(".theme-light"),
+          kick,
+        );
+        layer.classList.add("lit");
+        if (age < 85) refresh();
+      }
       layer.style.setProperty(
         "--cx",
         (caret.left - bounds.left) / scale + "px",
@@ -140,7 +168,14 @@ export function Carriage({
       if (!frame && !disposed) frame = requestAnimationFrame(locate);
     }
     function play(key: string) {
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        lastStrike = performance.now();
+        refresh();
+      }
+      if (
+        !lamp &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
         head.animate(
           [
             { transform: "translateY(0)" },
@@ -186,6 +221,9 @@ export function Carriage({
     refresh();
     return () => {
       disposed = true;
+      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", restored);
+      lamp?.dispose();
       resize.disconnect();
       changes.disconnect();
       cancelAnimationFrame(frame);
@@ -199,6 +237,7 @@ export function Carriage({
   }, [editor]);
   return (
     <div ref={root} className="type-carriage" aria-hidden="true" hidden>
+      <canvas className="lamp-surface" />
       <div className="type-light">
         <div className="type-beam" />
       </div>
