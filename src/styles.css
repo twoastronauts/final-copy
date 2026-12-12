@@ -78,6 +78,14 @@
 .writing-controls{position:absolute;z-index:9;right:18px;bottom:38px;display:grid;gap:4px}
 .writing-controls button{border:1px solid #ffffff35;background:#252525db;color:white;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:6px;box-shadow:0 2px 6px #0002;font-size:12px}
 .writing-controls button:hover{background:#151515}
+.writing-controls{width:142px;justify-items:end;opacity:1;transition:opacity 120ms ease-out}
+.writing-controls button{width:100%;overflow:hidden;white-space:nowrap;justify-content:center;transition:width 240ms ease-out,gap 240ms ease-out}
+.writing-controls button svg{flex:none}
+.writing-controls button span{overflow:hidden;max-width:105px;transition:max-width 240ms ease-out,opacity 150ms ease-out 70ms}
+.writing-controls[data-ready=true]:not(:hover):not(:focus-within){opacity:.35;transition:opacity 350ms ease 280ms}
+.writing-controls[data-ready=true]:not(:hover):not(:focus-within) button{width:38px;gap:0;transition-duration:280ms}
+.writing-controls[data-ready=true]:not(:hover):not(:focus-within) span{opacity:0;max-width:0;transition:max-width 280ms ease,opacity 120ms ease}
+@media(prefers-reduced-motion:reduce){.writing-controls,.writing-controls button,.writing-controls button span{transition:none!important}}
 @media print{.writing-controls{display:none}}
 .type-carriage .type-light:before{display:none}
 .type-carriage .type-light{background:radial-gradient(ellipse 375px 265px at var(--cx) calc(var(--cy) - 65px),transparent 12%,#28263325 55%,#10132085 100%)}
