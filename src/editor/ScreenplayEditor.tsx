@@ -260,6 +260,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
   width:layout.width+'pt',minHeight:(layout.pages.length*layout.height+(layout.pages.length-1)*PAGE_GAP)+'pt',
   padding:s.marginTop+'pt '+s.marginRight+'pt '+s.marginBottom+'pt '+s.marginLeft+'pt',
   fontFamily:'"'+s.font+'", "Courier Prime", monospace',fontSize:s.fontSize+'pt',lineHeight:layout.lineHeight+'pt',
+  '--sheet-height':layout.height+'pt','--sheet-stride':(layout.height+PAGE_GAP)+'pt',
   '--paper-left':s.marginLeft+'pt','--paper-right':s.marginRight+'pt',
   '--paper-top':s.marginTop+'pt','--paper-bottom':s.marginBottom+'pt','--script-leading':layout.lineHeight+'pt'
  } as React.CSSProperties;

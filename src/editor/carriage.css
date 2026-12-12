@@ -12,3 +12,18 @@
 .theme-dark .type-carriage.lit,.theme-midnight .type-carriage.lit{background:#2e333d}
 .type-carriage.lit .lamp-surface{display:block;position:absolute;width:100%;height:768px;top:calc(var(--cy) - 569px);left:0}
 .type-carriage.lit .type-light,.type-carriage.lit .type-rail{visibility:hidden}
+
+/* Clip the lamp and its ambient paper tint to the same sheets as the editor. */
+@media screen {
+  .paginated-editor .type-carriage {
+    mask-image: repeating-linear-gradient(to bottom,
+      #000 0 var(--sheet-height), transparent var(--sheet-height) var(--sheet-stride));
+  }
+  .paginated-editor:has(.type-carriage) .paper-page {
+    box-shadow: 0 1px 2px #0004, 0 4px 9px #0002;
+  }
+  .paginated-editor:has(.type-carriage) :is(.paper-header,.paper-footer) {
+    z-index: 4;
+    opacity: .8;
+  }
+}
