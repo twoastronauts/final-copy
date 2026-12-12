@@ -50,3 +50,18 @@
 @media (max-width:1200px){.board-toolbar>span{display:none}}
 @media print{.type-carriage{display:none}}
 @supports (color:color-mix(in srgb,white,black)){.theme-dark .type-light:before,.theme-midnight .type-light:before{mix-blend-mode:screen;opacity:.48}}
+.beat-grip{text-align:center;cursor:grab;font-size:11px;letter-spacing:2px;height:14px;line-height:13px;opacity:.5}
+.beat-fields{padding:0 10px 6px;cursor:auto;user-select:text}
+.beat-title,.memo-row{display:flex;align-items:center;gap:5px}
+.beat-title em{font-size:10px;white-space:nowrap}
+.beat-fields .beat-title input,.beat-fields textarea{font:inherit;font-size:13px;background:transparent;color:inherit;border:none;border-radius:0;padding:2px 0;min-width:0;width:100%;outline:none;box-shadow:none}
+.beat-fields .beat-title input{font-size:14px;font-weight:700}
+.beat-fields textarea{field-sizing:content;min-height:60px;resize:none;line-height:1.35}
+.memo-row button{background:transparent;border:0;color:inherit;display:flex;align-items:center;gap:4px;padding:4px}
+.memo-row button:last-child{margin-left:auto}
+.memo-row audio{min-width:0;width:100%;height:30px}
+.memo-row .recording{color:#ad1522;font-weight:600}
+.beat-properties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:11px;padding:6px 0}
+.beat-properties input,.beat-properties select{display:block;width:100%;min-width:0;font-size:11px}
+.beat-fields input::placeholder,.beat-fields textarea::placeholder{color:currentColor;opacity:.55}
+@media(max-width:1200px){.compact .ribbon-group{padding-inline:3px}}

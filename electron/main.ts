@@ -97,6 +97,8 @@ function createWindow(){
 if(!app.requestSingleInstanceLock())app.quit();else{
  pendingFiles=process.argv.slice(1).filter(p=>/\.(fdx|fcx|fdxt|fdr|fdt|fountain|txt|rtf|fcf|pdf)$/i.test(p)).map(p=>path.resolve(p));
  app.on('second-instance',(_,argv)=>{main?.show();main?.focus();for(const p of argv.filter(p=>/\.(fdx|fcx|fdxt|fdr|fdt)$/i.test(p)))void readFile(path.resolve(p)).then(f=>main.webContents.send('file:opened',f)).catch(e=>dialog.showErrorBox('Unable to open screenplay',e.message));});
- app.whenReady().then(()=>{session.defaultSession.setPermissionRequestHandler((_,__,callback)=>callback(false));setupIPC();createWindow();});
+ app.whenReady().then(()=>{session.defaultSession.setPermissionRequestHandler((contents,permission,callback,details)=>{
+  callback(contents===main?.webContents&&details.isMainFrame&&permission==='media'&&'mediaTypes' in details&&details.mediaTypes?.length===1&&details.mediaTypes[0]==='audio');
+ });setupIPC();createWindow();});
  app.on('window-all-closed',()=>app.quit());
 }

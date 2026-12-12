@@ -2,14 +2,8 @@ import React, { useRef, useState } from "react";
 import { Plus, Image, Link2, Trash2, Unlink } from "lucide-react";
 import type { Beat, ScreenplayDocument } from "../core/types";
 import { uid } from "../core/model";
-import { BeatDialog } from "./BeatDialog";
-import {
-  beatType,
-  beginDrag,
-  dragItem,
-  allowBeatDrop,
-  goalLabel,
-} from "./beat-goals";
+import { BeatFields } from "./BeatFields";
+import { beatType, beginDrag, dragItem, allowBeatDrop } from "./beat-goals";
 const colors = [
   "#e8d49a",
   "#b8d4d0",
@@ -26,7 +20,7 @@ export function Board({
   onChange: (recipe: (d: ScreenplayDocument) => void) => void;
 }) {
   const [selected, setSelected] = useState(""),
-    [editing, setEditing] = useState<Beat | null>(null),
+    [fresh, setFresh] = useState(""),
     [linking, setLinking] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const [zoom, setZoom] = useState(100),
@@ -41,7 +35,7 @@ export function Board({
   ) {
     const beat: Beat = {
       id: uid(),
-      title: "New beat",
+      title: "",
       body: "",
       x: grid(x),
       y: grid(y),
@@ -52,7 +46,9 @@ export function Board({
       beat.x += 20;
       beat.y += 20;
     }
-    setEditing(beat);
+    onChange((d) => d.beats.push(beat));
+    setSelected(beat.id);
+    setFresh(beat.id);
   }
   function remove() {
     if (!selected) return;
@@ -75,7 +71,12 @@ export function Board({
       className="board-view"
       tabIndex={0}
       onKeyDown={(e) => {
-        if (editing || e.target instanceof HTMLInputElement) return;
+        if (
+          (e.target as HTMLElement).closest(
+            "textarea,input,select,audio,button",
+          )
+        )
+          return;
         if (e.ctrlKey && e.key === "Enter") {
           e.preventDefault();
           add();
@@ -271,17 +272,33 @@ export function Board({
                 e.currentTarget.focus({ preventScroll: true });
                 select(b.id);
               }}
-              onDoubleClick={() => setEditing({ ...b })}
+              onPointerDownCapture={() => {
+                if (!linking) setSelected(b.id);
+              }}
+              onClickCapture={(e) => {
+                if (linking) {
+                  e.stopPropagation();
+                  select(b.id);
+                }
+              }}
             >
-              <header>
-                <strong>{b.title}</strong>
-                {goalLabel(b) && <em>Goal {goalLabel(b)}</em>}
-              </header>
-              {b.image ? (
-                <img draggable={false} src={b.image} alt={b.title} />
-              ) : (
-                <p>{b.body || "Double-click to write a story beat…"}</p>
-              )}
+              <div
+                className="beat-grip"
+                title="Drag beat to move or place on the outline"
+              >
+                •••
+              </div>
+              <BeatFields
+                beat={b}
+                doc={doc}
+                fresh={fresh === b.id}
+                patch={(changes) =>
+                  onChange((d) => {
+                    const target = d.beats.find((item) => item.id === b.id);
+                    if (target) Object.assign(target, changes);
+                  })
+                }
+              />
               <div
                 className="beat-resize"
                 title="Drag to resize"
@@ -361,14 +378,6 @@ export function Board({
           e.target.value = "";
         }}
       />
-      {editing && (
-        <BeatDialog
-          beat={editing}
-          doc={doc}
-          change={onChange}
-          close={() => setEditing(null)}
-        />
-      )}
     </div>
   );
 }
