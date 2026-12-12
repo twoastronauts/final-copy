@@ -75,8 +75,10 @@
 .split-preview .board-toolbar button{flex:none}
 .split-palette{overflow:auto;white-space:nowrap}
 .split-cards{overflow-wrap:anywhere;min-width:0}
-.exit-typewriter{position:absolute;z-index:9;right:24px;bottom:38px;border:1px solid #ffffff40;background:#252525dc;color:#fff;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:6px;box-shadow:0 2px 6px #0003;font-size:12px}
-.exit-typewriter:hover{background:#151515}
+.writing-controls{position:absolute;z-index:9;right:18px;bottom:38px;display:grid;gap:4px}
+.writing-controls button{border:1px solid #ffffff35;background:#252525db;color:white;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:6px;box-shadow:0 2px 6px #0002;font-size:12px}
+.writing-controls button:hover{background:#151515}
+@media print{.writing-controls{display:none}}
 .type-carriage .type-light:before{display:none}
 .type-carriage .type-light{background:radial-gradient(ellipse 375px 265px at var(--cx) calc(var(--cy) - 65px),transparent 12%,#28263325 55%,#10132085 100%)}
 .type-beam{position:absolute;left:calc(var(--cx) - 350px);top:calc(var(--cy) - 379px);width:700px;height:390px;isolation:isolate;pointer-events:none}

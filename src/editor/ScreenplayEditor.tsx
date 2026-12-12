@@ -43,6 +43,7 @@ interface Props {
  onChange:(paragraphs:Paragraph[])=>void;
  onSelection:(id:string,kind:string,hint:string,page:string)=>void;
  zoom:number;
+ suggestions:boolean;
  typewriter:boolean;
 }
 // Switching panels or documents releases the DOM view. Reattach history and selection
@@ -56,7 +57,8 @@ function normalizedInput(text:string,before:string,kind:string,uppercase:boolean
  return text;
 }
 
-export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function ScreenplayEditor({document:script,onChange,onSelection,zoom,typewriter},ref) {
+export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function ScreenplayEditor({document:script,onChange,onSelection,zoom,typewriter,suggestions},ref) {
+ const typingMenu=useRef<TypingMenu|null>(null);
  const host=useRef<HTMLDivElement>(null),viewRef=useRef<EditorView|null>(null);
  const propsRef=useRef({script,onChange,onSelection,typewriter});
  propsRef.current={script,onChange,onSelection,typewriter};
@@ -183,8 +185,9 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
    },
    dispatchTransaction(tr){
     if(tr.getMeta('uiEvent')==='paste')closeHistory(tr);
+    const previousSelection=view.state.selection;
     const next=view.state.apply(tr);view.updateState(next);
-    menu?.hide();
+    if(tr.docChanged||!next.selection.eq(previousSelection))menu?.hide();
     if(tr.docChanged && !tr.getMeta('externalUpdate')){
      const paragraphs=fromDoc(next.doc);
      last.current=JSON.stringify(paragraphs);propsRef.current.onChange(paragraphs);
@@ -198,6 +201,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
    }
   });
   menu=new TypingMenu(view,()=>propsRef.current.script.settings);
+  typingMenu.current=menu;
   viewRef.current=view;
   synced.current=doc.paragraphs;
   last.current=JSON.stringify(doc.paragraphs);
@@ -206,7 +210,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
   return ()=>{
    sessions.set(synced.current,{state:view.state,scrollTop:scroller?.scrollTop||0});
    window.clearTimeout(compositionTimer);
-   menu.destroy();view.destroy();viewRef.current=null;
+   typingMenu.current=null;menu.destroy();view.destroy();viewRef.current=null;
   };
  },[script.id]);
 
@@ -229,6 +233,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
   synced.current=script.paragraphs;
  },[script.paragraphs,script.settings,script.notes]);
 
+ useEffect(()=>{typingMenu.current?.setSuggestions(suggestions);},[suggestions,script.id]);
  const layout=useMemo(()=>paginate(script,{editing:true}),[script.paragraphs,script.settings]);
  const s=script.settings;
  const paperStyle={

@@ -124,9 +124,7 @@ export function Carriage({
       const view = editor.current;
       if (
         !view ||
-        view.isDestroyed ||
-        !view.hasFocus() ||
-        !view.state.selection.empty
+        view.isDestroyed
       ) {
         layer.hidden = true;
         return;

@@ -41,7 +41,14 @@ export class TypingMenu {
     this.view.dom.removeAttribute('aria-controls');
     this.view.dom.removeAttribute('aria-activedescendant');
   }
+  private enabled=true;
+  setSuggestions(enabled:boolean) {
+    this.enabled=enabled;
+    if(!enabled&&this.active?.match)this.hide();
+    if(enabled&&!this.active)this.suggest();
+  }
   suggest(allowEmpty=false) {
+    if(!this.enabled)return;
     const match = smartMatches(this.view.state,allowEmpty);
     if (!match || this.view.composing || !this.view.hasFocus()) return this.hide();
     this.show({title:match.group,items:match.options.map(label=>({label})),selected:0,match});
@@ -181,7 +188,7 @@ export class TypingMenu {
       }
       if (p.attrs.kind==='Scene Heading' && state.selection.empty && state.selection.$from.parentOffset === p.content.size && /(?:\.\s+|\s[-–—]\s*)$/.test(p.textContent)) {
         this.suggest(true);
-        if (this.active || /\.\s+$/.test(p.textContent)) return true;
+        if (this.active || (this.enabled && /\.\s+$/.test(p.textContent))) return true;
       }
       this.commit(tabElement(state.tr,settings));
       if (this.view.state.selection.$from.parent.attrs.kind==='Scene Heading' && /\s[-–—]\s$/.test(this.view.state.selection.$from.parent.textContent)) this.suggest(true);
