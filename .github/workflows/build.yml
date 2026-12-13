@@ -37,18 +37,59 @@ jobs:
             release/*.exe
             release/*.zip
             release/SHA256SUMS.txt
+  mac:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run licenses && npm run build
+      - name: Build and verify ad-hoc signed app
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          npx electron-builder --mac dmg --"$ARCH" --publish never --config.mac.category=public.app-category.productivity --config.mac.identity=- --config.artifactName='Final-Copy-${version}-mac-${arch}.${ext}'
+          hdiutil verify release/*.dmg
+          codesign --verify --deep --strict --verbose=2 release/mac*/"Final Copy.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-copy-mac-${{ matrix.arch }}
+          path: release/*.dmg
+          if-no-files-found: error
   release:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: windows
+    needs: [windows, mac]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: final-copy-windows
+          pattern: final-copy-*
+          merge-multiple: true
           path: release
-      - name: Publish release
+      - name: Hash final downloads
+        working-directory: release
+        run: |
+          sha256sum *.exe *.zip *.dmg > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: 'release/*'
+      - name: Stage verified builds
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --title "Final Copy $GITHUB_REF_NAME" --notes "Independent screenplay editor. See the compatibility matrix for implemented features and known limitations. Windows binaries are unsigned. Source is available from this tag."
+        run: |
+          for f in release/*; do gh attestation verify "$f" --repo "$GITHUB_REPOSITORY"; done
+          gh release create "$GITHUB_REF_NAME" release/* --draft --verify-tag --repo "$GITHUB_REPOSITORY" --title "Final Copy $GITHUB_REF_NAME" --notes "GitHub Actions signed the build provenance. Windows has no Authenticode publisher signature. macOS is ad-hoc signed without Apple notarization. Operating system warnings may appear."
