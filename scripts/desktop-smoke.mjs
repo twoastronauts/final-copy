@@ -24,7 +24,7 @@ try{
  await expect.poll(()=>readFile(filename,'utf8')).toContain('Twice.');
  assert.equal(await readFile(filename+'.bak','utf8'),fixture);
  await app.evaluate(({dialog},output)=>{dialog.showSaveDialog=async()=>({filePath:output,canceled:false});},pdf);
- await page.getByRole('button',{name:'File',exact:true}).click();await page.getByRole('button',{name:'Save PDF',exact:true}).click();
+ await page.getByRole('button',{name:'File',exact:true}).click();await page.getByRole('menuitem',{name:/^Save PDF/}).click();
  await expect.poll(async()=>await stat(pdf).then(s=>s.size).catch(()=>0)).toBeGreaterThan(4000);
  assert.equal((await readFile(pdf)).subarray(0,5).toString(),'%PDF-');
  const pdfjs=await import('pdfjs-dist/legacy/build/pdf.mjs');const loading=pdfjs.getDocument({data:new Uint8Array(await readFile(pdf))});
@@ -39,7 +39,7 @@ try{
  // Simulate a process loss after the save indicator, then reopen from disk with the same profile.
  await loseProcess();
  app=await start();const restored=await app.firstWindow();await restored.getByRole('button',{name:'File',exact:true}).click();
- await restored.getByRole('button',{name:'Version history',exact:true}).click();await restored.getByRole('button',{name:'All screenplays'}).click();
+ await restored.getByRole('menuitem',{name:/^Version history/}).click();await restored.getByRole('button',{name:'All screenplays'}).click();
  await restored.getByRole('button',{name:/Open copy/}).first().click();await expect(restored.getByRole('textbox',{name:'Screenplay editor'})).toContainText('Again.');
  console.log('Verified executable, shell file argument, autosave, Save/backup, external conflict, Letter PDF geometry/text, restart and version restore.',directory);
 }finally{await app.evaluate(({app})=>app.exit(0)).catch(()=>{});}
