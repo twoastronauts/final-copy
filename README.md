@@ -26,7 +26,9 @@ The Windows manual and official screenplay templates guide development. Exact Fi
 
 Ctrl+S saves your screenplay. Save As offers FDX and FCX, the Final Copy extension for the same XML format. Existing files are replaced through a temporary file and the previous contents are kept alongside them with a .bak suffix. If the source changes on disk, Save reports the conflict and lets you save a separate copy.
 
-Final Copy also keeps dated FDX versions after three seconds idle, or approximately every thirty seconds during continuous writing. In **File → Version history**, open a version to work in a separate tab. The welcome screen lists versions from all documents, including untitled drafts. **Open versions folder** opens the archive in Explorer. Versions are grouped by a stable document ID, so scripts with the same title stay separate. Names include a readable title, UTC timestamp and content identifier. Identical successive snapshots are skipped. Desktop versions stay on disk until you remove them. History uses the same drive as your account and is subject to available space.
+The **AutoSave** switch beside Save defaults to On and remembers your choice across restarts for all scripts. Turning it off pauses automatic versions while retaining crash recovery and manual saves. Use Ctrl+S to update the original file.
+
+With AutoSave enabled, Final Copy keeps dated FDX versions after three seconds idle, or approximately every thirty seconds during continuous writing. In **File → Version history**, open a version to work in a separate tab. The welcome screen lists versions from all documents, including untitled drafts. **Open versions folder** opens the archive in Explorer. Versions are grouped by a stable document ID, so scripts with the same title stay separate. Names include a readable title, UTC timestamp and content identifier. Identical successive snapshots are skipped. Desktop versions stay on disk until you remove them. History uses the same drive as your account and is subject to available space.
 
 ## Build and run
 

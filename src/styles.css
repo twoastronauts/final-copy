@@ -101,3 +101,9 @@
 .app.theme-light .editor-paper:has(.type-carriage){isolation:isolate}
 .app:is(.theme-dark,.theme-midnight) .type-beam{opacity:.32}
 .editor-paper:has(.type-carriage) .editor-content{z-index:4}
+
+.quick-access button.autosave-switch{display:inline-flex;gap:5px;align-items:center;font:500 11px "Segoe UI",sans-serif;white-space:nowrap;padding:4px 6px;border-radius:5px}
+.autosave-switch i{display:block;width:26px;height:14px;background:#717973;border-radius:10px;padding:2px;box-sizing:border-box}
+.autosave-switch i:before{content:"";display:block;background:white;border-radius:50%;width:10px;height:10px;transition:transform .14s ease}
+.autosave-switch[aria-checked=true] i{background:#347454}
+.autosave-switch[aria-checked=true] i:before{transform:translateX(12px)}
