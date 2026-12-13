@@ -1,0 +1,22 @@
+import {it,expect} from 'vitest';
+import {newDocument} from '../src/core/model';
+import {exportFdx,importFdx} from '../src/core/fdx';
+import {printHtml} from '../src/core/layout';
+it('preserves rich title text, alignment and disabled output options across FDX saves',()=>{
+ const d=newDocument();d.titlePage='MY FILM\nA writer';
+ d.titleRows=[{align:'Center',runs:[{text:'MY ',italic:true},{text:'FILM',font:'Georgia',size:36,bold:true,underline:true}]},{align:'Left',runs:[{text:'A writer'}]}];
+ Object.assign(d.settings,{includeTitle:false,watermarkEnabled:false,watermark:'A & B',watermarkOpacity:23,watermarkFont:'Verdana',watermarkSize:58,watermarkTitle:true});
+ const xml=exportFdx(d);
+ const restored=importFdx(xml).document;
+ expect(restored.titleRows?.[0].runs[1]).toMatchObject(d.titleRows[0].runs[1]);
+ expect(restored.titleRows?.[1].align).toBe('Left');
+ expect(restored.settings.watermarkEnabled).toBe(false);
+ expect(restored.settings.includeTitle).toBe(false);
+ expect(printHtml(restored)).not.toContain('class="page title"');
+ expect(printHtml(restored)).not.toContain('<svg');
+ restored.settings.includeTitle=true;restored.settings.watermarkEnabled=true;
+ const output=printHtml(restored);
+ expect(output.match(/<svg/g)).toHaveLength(2);
+ for(const part of ['font-size:36pt','text-align:left','A &amp; B','opacity="0.23"','font-family="Verdana"','font-size="58"'])expect(output).toContain(part);
+ expect(printHtml(restored,{includeTitle:false}).match(/<svg/g)).toHaveLength(1);
+});

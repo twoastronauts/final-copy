@@ -2,7 +2,7 @@
 import {nativeScriptParagraphs as scriptParagraphs,readNativeProduction,writeNativeProduction,captureNativeProduction} from './native-production';
 import {DOMParser, XMLSerializer} from '@xmldom/xmldom';
 import {createParagraph, newDocument, normalizeDocument} from './model';
-import type {ScreenplayDocument, Paragraph, TextMark, ImportResult, ElementStyle} from './types';
+import type {ScreenplayDocument, Paragraph, TextMark, ImportResult, TitleRow, ElementStyle} from './types';
 
 const serializer = new XMLSerializer();
 const children = (node:Element|undefined, name?:string): Element[] => Array.from(node?.childNodes||[]).filter((n):n is Element => n.nodeType===1 && (!name||n.nodeName===name));
@@ -39,6 +39,16 @@ function readParagraph(el:Element) {
  if(el.getAttribute('StartsNewPage')==='Yes')p.pageBreakBefore=true;
  if(el.parentNode?.nodeName==='DualDialogue')p.dualDialogue=true;
  return p;
+}
+function readTitle(root:Element):TitleRow[]{
+ return children(first(first(root,'TitlePage'),'Content'),'Paragraph').map(p=>{
+  const a=p.getAttribute('Alignment');
+  return {align:a==='Left'||a==='Right'?a:'Center',runs:children(p,'Text').map(t=>{
+   const style=(t.getAttribute('Style')||'').split('+');
+   return {text:t.textContent||'',font:t.getAttribute('Font')||undefined,size:Number(t.getAttribute('Size'))||undefined,
+    bold:style.includes('Bold'),italic:style.includes('Italic'),underline:style.includes('Underline')};
+  })};
+ });
 }
 function titleText(root:Element){return children(first(first(root,'TitlePage'),'Content'),'Paragraph').map(p=>children(p,'Text').map(t=>t.textContent).join('')).join('\n');}
 function headerText(node:Element|undefined) {
@@ -89,13 +99,13 @@ function checkExtension(raw:Record<string,unknown>) {
  }
 }
 const nativeShape=(doc:ScreenplayDocument)=>JSON.stringify({
- title:doc.title,titlePage:doc.titlePage,paragraphs:doc.paragraphs.map(({id,...p})=>p),
+ title:doc.title,titlePage:doc.titlePage,titleRows:doc.titleRows,paragraphs:doc.paragraphs.map(({id,...p})=>p),
  settings:doc.settings,notes:doc.notes.map(({paragraphId,...n})=>({...n,paragraph:doc.paragraphs.findIndex(p=>p.id===paragraphId)})),beats:doc.beats,edges:doc.edges,revisionSets:doc.revisionSets.map(({date,...set})=>set),tags:doc.tags,changes:doc.changes
 });
 export function importFdx(content:string):ImportResult {
  const root=parse(content).documentElement,doc=newDocument(),nodes=scriptParagraphs(first(root,'Content')!);
  doc.paragraphs=nodes.map(readParagraph);if(!doc.paragraphs.length)doc.paragraphs=[createParagraph()];
- doc.titlePage=titleText(root);doc.title=doc.titlePage.split('\n').find(s=>s.trim())||'Imported Screenplay';readSettings(root,doc);
+ doc.titlePage=titleText(root);if(doc.titlePage)doc.titleRows=readTitle(root);doc.title=doc.titlePage.split('\n').find(s=>s.trim())||'Imported Screenplay';readSettings(root,doc);
  const issues:ImportResult['report']['issues']=[];
  const extension=first(root,'FinalCopyData');
  if(extension){
@@ -120,7 +130,7 @@ export function importFdx(content:string):ImportResult {
    for(const key of ['createdAt','updatedAt'] as const)if(typeof meta[key]==='string')doc[key]=meta[key];
    // Native geometry and key behavior take precedence when another editor modifies the file.
    if(extension.getAttribute('Version')==='1')doc.settings=meta.settings;
-   else for(const key of ['watermark','showSceneNumbers','trackChanges','revisionMode','activeRevision','mores','continueds','lineHeight'] as const)Object.assign(doc.settings,{[key]:meta.settings[key]});
+   else for(const key of ['watermark','watermarkEnabled','watermarkOpacity','watermarkFont','watermarkSize','watermarkTitle','includeTitle','showSceneNumbers','trackChanges','revisionMode','activeRevision','mores','continueds','lineHeight'] as const)Object.assign(doc.settings,{[key]:meta.settings[key]});
   }catch{issues.push({code:'EXTENSION_INVALID',severity:'warning',message:'Additional Final Copy data could not be read. Review the imported screenplay.'});}
  }
  readNativeProduction(root,doc,nodes);
@@ -179,9 +189,23 @@ export function exportFdx(doc:ScreenplayDocument,template=false) {
    else{dual=undefined;body.appendChild(el);}
   }
  }
- if(doc.titlePage!==titleText(root)){
-  const section=child(child(root,'TitlePage'),'Content');for(const p of children(section,'Paragraph'))section.removeChild(p);
-  for(const line of doc.titlePage.split('\n')){const p=d.createElement('Paragraph');p.setAttribute('Alignment','Center');child(p,'Text').appendChild(d.createTextNode(line));section.appendChild(p);}
+ const rows=doc.titleRows?.map(r=>r.runs.map(t=>t.text).join('')).join('\n')===doc.titlePage?doc.titleRows:undefined;
+ if(doc.titlePage!==titleText(root)||(rows&&JSON.stringify(rows)!==JSON.stringify(readTitle(root)))){
+  const section=child(child(root,'TitlePage'),'Content'),old=children(section,'Paragraph');
+  const lines:TitleRow[]=rows??(doc.titlePage?doc.titlePage.split('\n').map(text=>({align:'Center',runs:[{text}]})):[]);
+  lines.forEach((row,i)=>{
+   const p=old[i]||d.createElement('Paragraph');if(!old[i])section.appendChild(p);
+   p.setAttribute('Alignment',row.align);
+   const texts=children(p,'Text'),runs=row.runs.length?row.runs:[{text:''}];
+   runs.forEach((run,j)=>{
+    const t=texts[j]||d.createElement('Text');if(!texts[j])p.appendChild(t);
+    t.textContent=run.text;
+    const style=[run.bold&&'Bold',run.italic&&'Italic',run.underline&&'Underline'].filter(Boolean).join('+');
+    for(const [k,v] of Object.entries({Style:style,Font:run.font,Size:run.size}))if(v)t.setAttribute(k,String(v));else t.removeAttribute(k);
+   });
+   texts.slice(runs.length).forEach(t=>p.removeChild(t));
+  });
+  old.slice(lines.length).forEach(p=>section.removeChild(p));
  }
  const originalSettings=newDocument();readSettings(root,originalSettings);
  const s=doc.settings, page=child(root,'PageLayout'),size=child(page,'PageSize');

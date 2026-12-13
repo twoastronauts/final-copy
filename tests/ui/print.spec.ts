@@ -1,0 +1,36 @@
+import {test,expect} from '@playwright/test';
+
+test('inline title and watermark toggles control print preview without deleting content',async({page})=>{
+ await page.goto('/');
+ const button=(name:string)=>page.getByRole('button',{name,exact:true});
+ await button('New screenplay').click();
+ await button('Title page').click();
+ const sheet=page.getByRole('textbox',{name:'Title page text'});
+ await expect(sheet).toBeVisible();
+ await sheet.getByText('SCREENPLAY TITLE').click();
+ await page.keyboard.press('Control+a');
+ await page.keyboard.type('NORTHBOUND');
+ await page.keyboard.press('Control+a');
+ await page.getByLabel('Title font size').selectOption('36');
+ await button('Watermark').click();
+ await page.getByPlaceholder('CONFIDENTIAL').fill('PRIVATE COPY');
+ await page.getByLabel('Also mark title page').check();
+ await expect(page.frameLocator('iframe[title="Watermark preview"]').locator('.watermark')).toHaveCount(2);
+ await button('Apply').click();
+ await expect(page.locator('.sheet-mark svg')).toHaveCount(2);
+ await button('Title page').click();
+ await button('Watermark').click();
+ await expect(sheet).toHaveCount(0);
+ await expect(page.locator('.sheet-mark')).toHaveCount(0);
+ await button('Title page').click();
+ await button('Watermark').click();
+ await expect(sheet).toContainText('NORTHBOUND');
+ await page.keyboard.press('Control+p');
+ const preview=page.frameLocator('iframe[title="Screenplay print preview"]');
+ await expect(preview.locator('.title-body')).toContainText('NORTHBOUND');
+ await expect(preview.locator('.watermark')).toHaveCount(2);
+ await page.getByLabel('Include title page').uncheck();
+ await page.getByLabel('Watermark',{exact:true}).uncheck();
+ await expect(preview.locator('.page')).toHaveCount(1);
+ await expect(preview.locator('.watermark')).toHaveCount(0);
+});

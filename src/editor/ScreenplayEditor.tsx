@@ -1,3 +1,4 @@
+import {watermarkHtml} from '../core/printDesign';
 import {Carriage} from './Carriage';
 import React, {forwardRef,useEffect,useImperativeHandle,useRef,useMemo} from 'react';
 import {Schema,Node as PMNode,Fragment,Slice} from 'prosemirror-model';
@@ -256,6 +257,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
  useEffect(()=>{typingMenu.current?.setSuggestions(suggestions);},[suggestions,script.id]);
  const layout=useMemo(()=>paginate(script,{editing:true}),[script.paragraphs,script.settings]);
  const s=script.settings;
+ const mark=watermarkHtml(s,layout.width,layout.height);
  const paperStyle={
   width:layout.width+'pt',minHeight:(layout.pages.length*layout.height+(layout.pages.length-1)*PAGE_GAP)+'pt',
   padding:s.marginTop+'pt '+s.marginRight+'pt '+s.marginBottom+'pt '+s.marginLeft+'pt',
@@ -268,6 +270,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
  return <div className="editor-scale" style={{zoom:zoom/100}}>
   <div className="editor-paper paginated-editor" style={paperStyle}>
    <div className="page-backgrounds" aria-hidden="true">{layout.pages.map((page,i)=><div key={i} className="paper-page" style={{top:(i*(layout.height+PAGE_GAP))+'pt',height:layout.height+'pt'}}>
+    {mark&&<div className="sheet-mark" dangerouslySetInnerHTML={{__html:mark}}/>}
     <div className="paper-header">{i>0||s.headerFirstPage?fieldText(s.header,page.label):''}</div>
     <div className="paper-footer">{i>0||s.footerFirstPage!==false?fieldText(s.footer,page.label):''}</div>
    </div>)}</div>

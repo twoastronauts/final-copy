@@ -4,7 +4,7 @@ import type {ScreenplayDocument, Paragraph} from '../core/types';
 
 export const LOCAL_ORIGIN = 'final-copy-local';
 const collections = ['notes','beats','edges','revisionSets','tags','changes'] as const;
-const rootFields = ['id','title','titlePage','createdAt','sourceXml','sourceParagraphIds'] as const;
+const rootFields = ['id','title','titlePage','titleRows','createdAt','sourceXml','sourceParagraphIds'] as const;
 const clone = <T,>(v:T):T => JSON.parse(JSON.stringify(v));
 const equal = (a:unknown,b:unknown) => JSON.stringify(a) === JSON.stringify(b);
 
