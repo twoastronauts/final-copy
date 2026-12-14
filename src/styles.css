@@ -124,3 +124,15 @@
 .app .type-beam{opacity:var(--type-lamp,1)}
 .type-light-controls{background:#292929;color:#eee;padding:8px;border:1px solid #666;border-radius:5px;font-size:11px}
 .type-light-controls label{display:flex;flex-direction:column;padding:5px}
+
+.beat-resize{cursor:nwse-resize;touch-action:none}
+.beat.sized{display:flex;flex-direction:column}.beat.sized .beat-grip{flex:none}
+.beat.sized .beat-fields{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.beat.sized .beat-fields textarea{flex:1;min-height:25px;field-sizing:fixed}.beat.sized .memo-row{flex:none}
+.split-preview>.split-options{flex:none;padding:3px 6px;gap:6px}.split-preview>.split-options select{padding:3px 5px;max-width:180px}
+.writing-controls>button{height:34px;box-sizing:border-box}
+.writing-controls .type-light-controls{position:absolute;right:150px;bottom:0;width:220px;box-sizing:border-box;max-width:calc(100vw - 190px);padding:10px;z-index:12}
+.type-light-controls input{width:100%;min-width:0;box-sizing:border-box}
+.writing-controls:has(.type-light-controls){opacity:1!important}
+.writing-controls:has(.type-light-controls)>button{width:142px!important;gap:8px!important}
+.writing-controls:has(.type-light-controls)>button span{opacity:1!important;max-width:105px!important}

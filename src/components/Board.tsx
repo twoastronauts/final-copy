@@ -27,10 +27,14 @@ export function Board({
   const input = useRef<HTMLInputElement>(null);
   const [zoom, setZoom] = useState(100),
     [snap, setSnap] = useState(true);
-  const scale = zoom / 100 * (fitWidth ? Math.min(1,Math.max(.12,(fitWidth-22)/Math.max(320,...doc.beats.map(b=>b.x+b.width+20)))):1);
+  const scale = zoom / 100 * (fitWidth ? Math.min(1,Math.max(.12,(fitWidth-22)/800)):1);
   const grid = (x: number) =>
     Math.max(0, Math.round(x / (snap ? 20 : 1)) * (snap ? 20 : 1));
   const scroll = useRef<HTMLDivElement>(null);
+  const [extent,setExtent]=useState({width:2400,height:1800});
+  function extend(){const el=scroll.current;if(!el)return;setExtent(old=>({width:Math.max(old.width,(el.scrollLeft+el.clientWidth)/scale+600),height:Math.max(old.height,(el.scrollTop+el.clientHeight)/scale+600)}));}
+  function dragOver(e:React.DragEvent){allowBeatDrop(e);const el=scroll.current;if(!el)return;const r=el.getBoundingClientRect();el.scrollLeft+=e.clientX>r.right-60?35:e.clientX<r.left+60?-35:0;el.scrollTop+=e.clientY>r.bottom-60?35:e.clientY<r.top+60?-35:0;extend();}
+
   function add(
     x = (scroll.current?.scrollLeft || 0) / scale + 40,
     y = (scroll.current?.scrollTop || 0) / scale + 40,
@@ -182,7 +186,7 @@ export function Board({
         />
         <output>{Math.round(scale*100)}%</output>
       </div>
-      <div className="board-scroll" ref={scroll}>
+      <div className="board-scroll" ref={scroll} onScroll={extend} onDragOver={dragOver}>
         <div
           className="beat-canvas"
           tabIndex={-1}
@@ -203,10 +207,10 @@ export function Board({
           style={{
             zoom: scale,
             minWidth: Math.max(
-              2400,
+              extent.width,
               ...doc.beats.map((b) => b.x + b.width + 500),
             ),
-            minHeight: Math.max(1800, ...doc.beats.map((b) => b.y + 600)),
+            minHeight: Math.max(extent.height, ...doc.beats.map((b) => b.y + (b.height||160) + 600)),
           }}
           onDragOver={(e) => allowBeatDrop(e)}
           onDrop={(e) => {
@@ -251,11 +255,12 @@ export function Board({
           {doc.beats.map((b) => (
             <article
               key={b.id}
-              className={"beat " + (selected === b.id ? "selected" : "")}
+              className={"beat " + (b.height?"sized ":"") + (selected === b.id ? "selected" : "")}
               style={{
                 left: b.x,
                 top: b.y,
                 width: b.width,
+                height:b.height,
                 background: b.color,
               }}
               tabIndex={0}
@@ -307,26 +312,15 @@ export function Board({
                 onPointerDown={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  const card = e.currentTarget.parentElement!,
-                    start = e.clientX;
-                  const move = (ev: PointerEvent) => {
-                    card.style.width =
-                      Math.min(
-                        2400,
-                        Math.max(
-                          100,
-                          grid(b.width + (ev.clientX - start) / scale),
-                        ),
-                      ) + "px";
+                  const card=e.currentTarget.parentElement!,startX=e.clientX,startY=e.clientY,startHeight=card.offsetHeight;
+                  const move=(ev:PointerEvent)=>{
+                    const width=Math.max(100,b.width+(ev.clientX-startX)/scale),height=Math.max(100,startHeight+(ev.clientY-startY)/scale);
+                    card.style.width=width+'px';card.style.height=height+'px';card.classList.add('sized');
+                    setExtent(old=>({width:Math.max(old.width,b.x+width+600),height:Math.max(old.height,b.y+height+600)}));
                   };
-                  const finish = () => {
-                    window.removeEventListener("pointermove", move);
-                    window.removeEventListener("pointerup", finish);
-                    window.removeEventListener("pointercancel", finish);
-                    onChange((d) => {
-                      const beat = d.beats.find((v) => v.id === b.id);
-                      if (beat) beat.width = card.offsetWidth;
-                    });
+                  const finish=()=>{
+                    window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',finish);window.removeEventListener('pointercancel',finish);
+                    onChange(d=>{const beat=d.beats.find(v=>v.id===b.id);if(beat){beat.width=card.offsetWidth;beat.height=card.offsetHeight;}});
                   };
                   window.addEventListener("pointermove", move);
                   window.addEventListener("pointerup", finish);

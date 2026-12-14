@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.20
+
+- Resize beat cards freely in both dimensions, retaining their saved height.
+- Grow the board canvas while scrolling, resizing and dragging toward its edges.
+- Put split-view selectors inside the secondary pane.
+- Fix lighting slider input and place its panel beside matching, collapsible lightbulb and writing buttons.
+
 ## 1.0.19
 
 - Remove the duplicate title-page toolbar button and wrap expanded ribbon groups without clipping.
