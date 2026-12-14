@@ -9,3 +9,17 @@
 .recent-menu small{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .recent-menu p{padding:8px}
 .ribbon .recent-menu[open]>div{position:absolute;top:100%;left:0;z-index:40}
+
+.element-picker{position:relative;align-self:center;font:12px "Segoe UI",sans-serif}
+.element-picker>button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:135px;padding:6px 9px;background:var(--panel,#fff);color:inherit;border:1px solid var(--border,#b9c5bf);border-radius:5px}
+.element-picker strong{font-weight:600}
+.element-options{position:fixed;z-index:60;min-width:290px;max-height:min(640px,calc(100vh - 160px));overflow:auto;padding:5px;background:var(--chrome,#f7f8f7);color:var(--ink,#263b30);border:1px solid var(--border,#b9c5bf);border-radius:7px;box-shadow:0 6px 22px #0003;outline:none}
+.element-options [role=option]{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:7px 10px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.element-options kbd{font:10px "Segoe UI",sans-serif;color:#7c8581;font-weight:400;text-align:right}
+.element-options [role=option].highlighted{background:#8eb2a833}
+.element-options [aria-selected=true]{background:#8eb2a820}
+.classic-dropdown .recent-menu summary{font:inherit;font-weight:400;padding:5px;gap:10px;justify-content:flex-start;align-items:center;color:inherit}
+.classic-dropdown .recent-menu summary::-webkit-details-marker{display:none}
+.classic-dropdown .recent-menu summary svg{flex:none}
+
+.element-options strong{font-weight:600}.element-options{font:12px "Segoe UI",sans-serif}
