@@ -1,3 +1,4 @@
+import {elementKeys} from '../src/core/elementKeys';
 import {app,BrowserWindow,dialog,ipcMain,Menu,session,shell} from 'electron';
 import {promises as fs} from 'node:fs';
 import path from 'node:path';
@@ -86,6 +87,7 @@ function createWindow(){
   if(params.misspelledWord){
    items.push({label:'Add to dictionary',click:()=>main.webContents.session.addWordToSpellCheckerDictionary(params.misspelledWord)},{type:'separator'});
   }
+  items.push({label:'Strikeout',accelerator:'CommandOrControl+Shift+X',registerAccelerator:false,click:()=>main.webContents.send('command','strike')},{label:'Element',submenu:Object.entries(elementKeys).map(([name,key])=>({label:name,accelerator:key.replace('Ctrl','CommandOrControl'),registerAccelerator:false,click:()=>main.webContents.send('command','element:'+name)}))},{type:'separator'});
   items.push({role:'cut'},{role:'copy'},{role:'paste'},{type:'separator'},{role:'selectAll'});
   Menu.buildFromTemplate(items).popup({window:main});
  });
