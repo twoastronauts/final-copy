@@ -5,6 +5,8 @@ precision highp float;
 uniform vec2 size;
 uniform vec2 lamp;
 uniform float dark;
+uniform float room;
+uniform float brightness;
 uniform float lift;
 out vec4 pixel;
 float hash(vec2 p){
@@ -44,7 +46,7 @@ void main(){
  float grain=(hash(floor(pt*1.6))-.5)*.012+(noise(pt*vec2(.32,1.7))-.5)*.013;
  float radius=length(p);
  float fade=1.-smoothstep(355.,555.,radius);
- vec3 ambient=mix(vec3(.66,.685,.734),vec3(.18,.20,.24),dark);
+ vec3 ambient=vec3(room);
  vec3 color=ambient;
  if(fade>0.){
   // Integrate forward scattering through successive slices above the paper.
@@ -61,7 +63,7 @@ void main(){
   float attenuation=1./(1.+dot(p,p)/42000.);
   float spill=.18*exp(-radius*.008)*smoothstep(-115.,0.,up);
   float flux=(beam*attenuation*.77+scatter*.45+spill)*fade;
-  vec3 energy=vec3(.57,.385,.125)*flux*(1.-.45*dark);
+  vec3 energy=vec3(.57,.385,.125)*flux*brightness;
   color=sqrt(ambient*ambient+energy);
  }
  color+=grain;
@@ -134,7 +136,9 @@ export function createLamp(canvas: HTMLCanvasElement) {
       gl.viewport(0, 0, w, h);
       gl.uniform2f(size, w, h);
       gl.uniform2f(lamp, x, width);
-      gl.uniform1f(dark, night ? 1 : 0);
+      gl.uniform1f(dark, 0);
+      gl.uniform1f(uniform('room'),Number(localStorage.getItem('fc-ambient')??65)/100);
+      gl.uniform1f(uniform('brightness'),Number(localStorage.getItem('fc-lamp')??100)/100);
       gl.uniform1f(lift, kick);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },

@@ -147,7 +147,7 @@ export function Carriage({
           (caret.left - bounds.left) / scale,
           paper.offsetWidth,
           scale,
-          !paper.closest(".theme-light"),
+          false,
           kick,
         );
         layer.classList.add("lit");
@@ -211,6 +211,7 @@ export function Carriage({
       characterData: true,
       attributes: true,
     });
+    window.addEventListener("type-light-change", refresh);
     document.addEventListener("selectionchange", refresh);
     paper.addEventListener("keydown", keydown);
     paper.addEventListener("compositionend", compose);
@@ -225,6 +226,7 @@ export function Carriage({
       resize.disconnect();
       changes.disconnect();
       cancelAnimationFrame(frame);
+      window.removeEventListener("type-light-change", refresh);
       document.removeEventListener("selectionchange", refresh);
       paper.removeEventListener("keydown", keydown);
       paper.removeEventListener("compositionend", compose);

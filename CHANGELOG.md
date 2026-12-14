@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.19
+
+- Remove the duplicate title-page toolbar button and wrap expanded ribbon groups without clipping.
+- Split any main view with a board, preview, cards, or editable script; select another open script for side-by-side writing.
+- Route editing commands to the focused script pane and refresh document-specific tab state.
+- Add Appearance to the compact toolbar and Suggestions on/off labels.
+- Keep typewriter paper and dark text independent of appearance, with adjustable room and lamp brightness.
+- Default new watermark text to CONFIDENTIAL and combine Read Aloud and Stop into one control.
+
 ## 0.1.0-alpha.1
 
 First Windows preview. Includes a keyboard-driven screenplay editor, FDX and template support, planning boards, script notes, reporting, page preview and PDF export, self-hosted collaboration, and versioned local autosave. The compatibility matrix records release gaps and reference tests.

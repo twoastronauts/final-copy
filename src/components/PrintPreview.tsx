@@ -40,7 +40,7 @@ export function PrintPreview({doc,pages,command}:{doc:ScreenplayDocument;pages:n
 }
 export function WatermarkEditor({doc,close,apply}:DesignProps){
  const s=doc.settings;
- const [text,setText]=useState(s.watermark||''),[enabled,setEnabled]=useState(s.watermarkEnabled!==false);
+ const [text,setText]=useState(s.watermark||'CONFIDENTIAL'),[enabled,setEnabled]=useState(s.watermarkEnabled!==false);
  const [opacity,setOpacity]=useState(s.watermarkOpacity??16),[font,setFont]=useState(s.watermarkFont||'Arial'),[size,setSize]=useState(s.watermarkSize||64);
  const [title,setTitle]=useState(!!s.watermarkTitle);
  const options={watermark:text,watermarkEnabled:enabled,watermarkOpacity:opacity,watermarkFont:font,watermarkSize:size,watermarkTitle:title};
