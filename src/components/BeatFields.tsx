@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Mic, Square, Trash2, Settings2 } from "lucide-react";
+import { Mic, Square, Trash2, Settings2, ImagePlus } from "lucide-react";
 import type { Beat, ScreenplayDocument } from "../core/types";
 import { goalLabel, laneNames } from "./beat-goals";
 
@@ -14,7 +14,9 @@ export function BeatFields({
   patch: (changes: Partial<Beat>) => void;
   fresh: boolean;
 }) {
-  const [details, setDetails] = useState(false);
+  const [details, setDetails] = useState(fresh);
+  const imageInput=useRef<HTMLInputElement>(null);
+  useEffect(()=>{if(!fresh)return;setDetails(true);const timer=setTimeout(()=>setDetails(false),5000);return()=>clearTimeout(timer)},[fresh]);
   const [recording, setRecording] = useState(false);
   const [error, setError] = useState("");
   const [seconds, setSeconds] = useState(0);
@@ -113,7 +115,9 @@ export function BeatFields({
         value={beat.body}
         onChange={(e) => patch({ body: e.target.value })}
       />
+      <input hidden ref={imageInput} type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>5*1024*1024){setError('Choose an image smaller than 5 MB.');return;}const reader=new FileReader();reader.onload=()=>patch({image:String(reader.result)});reader.readAsDataURL(file);e.target.value='';}}/>
       <div className="memo-row">
+        <button title="Add image" aria-label="Add image to beat" onClick={()=>imageInput.current?.click()}><ImagePlus size={15}/></button>
         {beat.memo ? (
           <>
             <audio controls preload="none" src={beat.memo} />
@@ -195,23 +199,6 @@ export function BeatFields({
             </select>
           </label>
           <label>
-            Width
-            <input
-              type="number"
-              min="100"
-              max="2400"
-              defaultValue={beat.width}
-              onBlur={(e) =>
-                patch({
-                  width: Math.max(
-                    100,
-                    Math.min(2400, Number(e.target.value) || 240),
-                  ),
-                })
-              }
-            />
-          </label>
-          <label>
             Scene
             <select
               value={beat.sceneId || ""}
@@ -235,6 +222,7 @@ export function BeatFields({
               onChange={(e) => patch({ color: e.target.value })}
             />
           </label>
+          <label>Hue<input aria-label="Beat hue" type="range" min="0" max="359" defaultValue="0" onChange={e=>{const h=+e.target.value;const a=.42*Math.min(.72,1-.72);const f=(n:number)=>{const k=(n+h/30)%12;return Math.round(255*(.72-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};patch({color:'#'+f(0)+f(8)+f(4)})}}/></label>
         </div>
       )}
     </div>

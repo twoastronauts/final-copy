@@ -89,6 +89,11 @@ export function screenplayDecorations(state:EditorState,script:ScreenplayDocumen
      style.font?'font-family:"'+style.font.replace(/[^\p{L}\p{N} _-]/gu,'')+'","Courier Prime",monospace':'',
      style.uppercase?'text-transform:uppercase':'',meta.omitted?'opacity:.45;text-decoration:line-through':''
     ].filter(Boolean).join(';');
+    const notes=script.notes.filter(n=>!n.resolved&&n.paragraphId===line.paragraphId);
+    if(notes.length)decorations.push(Decoration.widget(pos+1,()=>{
+      const marker=document.createElement('span');marker.className='script-note-marker';marker.contentEditable='false';marker.tabIndex=0;marker.setAttribute('aria-label','Script note');
+      const tip=document.createElement('span');tip.className='script-note-tooltip';tip.setAttribute('role','tooltip');tip.textContent=notes.map(n=>n.text).join('\n\n');marker.appendChild(tip);return marker;
+    },{side:-1,key:'note/'+notes.map(n=>n.id+n.text).join('/')}));
     decorations.push(Decoration.node(pos,pos+node.nodeSize,{
      style:css,class:[noted.has(line.paragraphId)&&'has-note',meta.bookmark&&'has-bookmark',meta.revisionId&&'has-revision'].filter(Boolean).join(' '),
      'data-scene-number':settings.showSceneNumbers&&node.attrs.kind==='Scene Heading'?meta.sceneNumber||'':'','data-lock':meta.lockedPage||''

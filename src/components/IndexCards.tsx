@@ -1,0 +1,7 @@
+import {Plus,Trash2} from 'lucide-react';
+import type {ScreenplayDocument} from '../core/types';
+import {uid} from '../core/model';
+export function IndexCards({doc,update}:{doc:ScreenplayDocument;update:(recipe:(d:ScreenplayDocument)=>void)=>void}){
+ const cards=doc.beats.filter(b=>b.indexCard);
+ return <div className="scene-view cards"><div className="scene-view-title"><h2>Index cards</h2><button onClick={()=>update(d=>{d.beats.push({id:uid(),indexCard:true,title:'',body:'',x:40,y:40,width:240,color:'#d6a1a1'})})}><Plus size={16}/>New index card</button></div><div className="scene-cards">{cards.map(card=><article key={card.id} style={{background:card.color,color:'#202020'}}><input aria-label="Index card title" placeholder="Title" value={card.title} onChange={e=>update(d=>{d.beats.find(b=>b.id===card.id)!.title=e.target.value})}/><textarea aria-label="Index card text" placeholder="Write an idea…" value={card.body} onChange={e=>update(d=>{d.beats.find(b=>b.id===card.id)!.body=e.target.value})}/><footer><input type="color" aria-label="Index card color" value={card.color} onChange={e=>update(d=>{d.beats.find(b=>b.id===card.id)!.color=e.target.value})}/><button aria-label="Delete index card" onClick={()=>update(d=>{d.beats=d.beats.filter(b=>b.id!==card.id)})}><Trash2 size={14}/></button></footer></article>)}</div>{!cards.length&&<p>Add a card to plan an idea independently of script scenes.</p>}</div>
+}

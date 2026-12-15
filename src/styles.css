@@ -136,3 +136,15 @@
 .writing-controls:has(.type-light-controls){opacity:1!important}
 .writing-controls:has(.type-light-controls)>button{width:142px!important;gap:8px!important}
 .writing-controls:has(.type-light-controls)>button span{opacity:1!important;max-width:105px!important}
+
+.screenplay-text p.has-note:after{display:none}
+.script-note-marker{position:absolute;right:-40pt;top:4pt;width:8pt;height:8pt;border-radius:50%;background:#bca24f;cursor:help;z-index:8;transition:transform .15s ease}
+.script-note-marker:hover,.script-note-marker:focus{transform:scale(1.2);outline:1px solid #8b7734}
+.script-note-tooltip{display:none;position:absolute;right:12pt;top:-8pt;width:230pt;max-width:50vw;padding:9pt;background:#fff9dd;color:#262418;border:1px solid #bca24f;border-radius:5pt;box-shadow:0 3pt 10pt #0003;white-space:pre-wrap;font:10pt/1.4 'Segoe UI',sans-serif;text-transform:none;text-align:left;text-indent:0;pointer-events:none}
+.script-note-marker:hover .script-note-tooltip,.script-note-marker:focus .script-note-tooltip{display:block}
+@media print{.script-note-marker{display:none}}
+.outline-lane button{height:28px!important;line-height:18px;border:1px solid #576b6270!important;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:3px 6px!important;box-shadow:0 1px 2px #0002}
+.app:has(.type-carriage) .workspace-scroll{background:var(--type-room,#25252b);transition:background 2s linear}
+.type-light-controls input[type=checkbox]{width:auto;margin-right:6px}
+.scene-cards article>input{font-weight:600;width:100%;border:0;background:transparent;color:inherit;padding:12px}
+.scene-cards article>textarea{background:transparent;color:inherit;min-height:120px}

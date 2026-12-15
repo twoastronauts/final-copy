@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.21
+
+- Move the typewriter carriage below the active line and add local-clock sunset-to-night room atmosphere with a manual override.
+- Add muted beat colors, a hue slider, inline image upload and automatically collapsing new-beat settings; remove the width field.
+- Expand the ribbon briefly at startup, then collapse it.
+- Add independently editable planning index cards stored in FDX extension data.
+- Enlarge note markers and show note text on hover or keyboard focus.
+
 ## 1.0.20
 
 - Resize beat cards freely in both dimensions, retaining their saved height.

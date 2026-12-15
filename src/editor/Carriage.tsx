@@ -159,7 +159,7 @@ export function Carriage({
       );
       layer.style.setProperty(
         "--cy",
-        (caret.bottom - bounds.top) / scale + "px",
+        ((caret.bottom - bounds.top) / scale + 12) + "px",
       );
     }
     function refresh() {

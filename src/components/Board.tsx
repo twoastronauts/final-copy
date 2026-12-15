@@ -14,13 +14,14 @@ const colors = [
 ];
 export function Board({
   fitWidth,
-  document: doc,
+  document: source,
   onChange,
 }: {
   fitWidth?:number;
   document: ScreenplayDocument;
   onChange: (recipe: (d: ScreenplayDocument) => void) => void;
 }) {
+  const doc={...source,beats:source.beats.filter(b=>!b.indexCard)};
   const [selected, setSelected] = useState(""),
     [fresh, setFresh] = useState(""),
     [linking, setLinking] = useState(false);
@@ -46,7 +47,7 @@ export function Board({
       x: grid(x),
       y: grid(y),
       width: 240,
-      color: "#ffffff",
+      color: ["#d6a1a1","#c9bc91","#a0c19d","#98bbc8","#b2a0cb"][doc.beats.length%5],
     };
     while (doc.beats.some((b) => b.x === beat.x && b.y === beat.y)) {
       beat.x += 20;
