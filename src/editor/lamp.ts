@@ -6,6 +6,7 @@ uniform vec2 size;
 uniform vec2 lamp;
 uniform float dark;
 uniform float room;
+uniform vec3 tint;
 uniform float brightness;
 uniform float lift;
 out vec4 pixel;
@@ -46,7 +47,7 @@ void main(){
  float grain=(hash(floor(pt*1.6))-.5)*.012+(noise(pt*vec2(.32,1.7))-.5)*.013;
  float radius=length(p);
  float fade=1.-smoothstep(355.,555.,radius);
- vec3 ambient=vec3(room);
+ vec3 ambient=vec3(room)*tint;
  vec3 color=ambient;
  if(fade>0.){
   // Integrate forward scattering through successive slices above the paper.
@@ -137,6 +138,8 @@ export function createLamp(canvas: HTMLCanvasElement) {
       gl.uniform2f(size, w, h);
       gl.uniform2f(lamp, x, width);
       gl.uniform1f(dark, 0);
+      const tint=getComputedStyle(canvas).getPropertyValue('--type-tint').trim().split(',').map(Number);
+      gl.uniform3f(uniform('tint'),tint[0]||1,tint[1]||1,tint[2]||1);
       gl.uniform1f(uniform('room'),Number(localStorage.getItem('fc-ambient')??65)/100);
       gl.uniform1f(uniform('brightness'),Number(localStorage.getItem('fc-lamp')??100)/100);
       gl.uniform1f(lift, kick);

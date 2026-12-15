@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.22
+
+- Tint typewriter paper through seven smoothly blended daily lighting phases, with warmer mornings and blue nights.
+- Keep the room background neutral and dark.
+- Rename clock sync to Follow Time Of Day, align its checkbox on the right and show the current phase over the manual slider.
+
 ## 1.0.21
 
 - Move the typewriter carriage below the active line and add local-clock sunset-to-night room atmosphere with a manual override.
