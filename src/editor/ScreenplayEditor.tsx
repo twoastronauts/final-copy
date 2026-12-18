@@ -42,7 +42,7 @@ export interface EditorHandle {
 interface Props {
  document:ScreenplayDocument;
  onChange:(paragraphs:Paragraph[])=>void;
- onSelection:(id:string,kind:string,hint:string,page:string)=>void;
+ onSelection:(id:string,kind:string,hint:string,page:string,selectedText:string)=>void;
  zoom:number;
  suggestions:boolean;
  typewriter:boolean;
@@ -77,7 +77,7 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
     page=layout.pages[i].label;break;
    }
   }
-  propsRef.current.onSelection(id,$head.parent.attrs.kind,typingHint(view.state,doc.settings),page);
+  propsRef.current.onSelection(id,$head.parent.attrs.kind,typingHint(view.state,doc.settings),page,view.state.doc.textBetween(view.state.selection.from,view.state.selection.to,' '));
  }
  useImperativeHandle(ref,()=>({
   command(name){

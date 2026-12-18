@@ -130,7 +130,7 @@ export function importFdx(content:string):ImportResult {
    for(const key of ['createdAt','updatedAt'] as const)if(typeof meta[key]==='string')doc[key]=meta[key];
    // Native geometry and key behavior take precedence when another editor modifies the file.
    if(extension.getAttribute('Version')==='1')doc.settings=meta.settings;
-   else for(const key of ['watermark','watermarkEnabled','watermarkOpacity','watermarkFont','watermarkSize','watermarkTitle','includeTitle','showSceneNumbers','trackChanges','revisionMode','activeRevision','mores','continueds','lineHeight'] as const)Object.assign(doc.settings,{[key]:meta.settings[key]});
+   else for(const key of ['book','watermark','watermarkEnabled','watermarkOpacity','watermarkFont','watermarkSize','watermarkTitle','includeTitle','showSceneNumbers','trackChanges','revisionMode','activeRevision','mores','continueds','lineHeight'] as const)Object.assign(doc.settings,{[key]:meta.settings[key]});
   }catch{issues.push({code:'EXTENSION_INVALID',severity:'warning',message:'Additional Final Copy data could not be read. Review the imported screenplay.'});}
  }
  readNativeProduction(root,doc,nodes);

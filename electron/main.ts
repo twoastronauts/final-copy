@@ -87,6 +87,7 @@ function createWindow(){
   if(params.misspelledWord){
    items.push({label:'Add to dictionary',click:()=>main.webContents.session.addWordToSpellCheckerDictionary(params.misspelledWord)},{type:'separator'});
   }
+  items.push(...([['Bold','bold','B'],['Italic','italic','I'],['Underline','underline','U']] as const).map(([label,id,key])=>({label,accelerator:'CommandOrControl+'+key,registerAccelerator:false,click:()=>main.webContents.send('command',id)})));
   items.push({label:'Strikeout',accelerator:'CommandOrControl+Shift+X',registerAccelerator:false,click:()=>main.webContents.send('command','strike')},{label:'Element',submenu:Object.entries(elementKeys).map(([name,key])=>({label:name,accelerator:key.replace('Ctrl','CommandOrControl'),registerAccelerator:false,click:()=>main.webContents.send('command','element:'+name)}))},{type:'separator'});
   items.push({role:'cut'},{role:'copy'},{role:'paste'},{type:'separator'},{role:'selectAll'});
   Menu.buildFromTemplate(items).popup({window:main});

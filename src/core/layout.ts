@@ -1,3 +1,4 @@
+import {bookPrintHtml} from './book';
 // SPDX-License-Identifier: GPL-3.0-only
 import type {ScreenplayDocument,LayoutMap,LayoutPage,LayoutLine,Paragraph} from './types';
 import {titleHtml,watermarkHtml,family} from './printDesign';
@@ -139,6 +140,7 @@ export function paginate(doc:ScreenplayDocument, options:{editing?:boolean}={}):
  return {pages,width:w,height:h,lineHeight:lh,paragraphPages};
 }
 export function printHtml(doc:ScreenplayDocument,options:{revisedOnly?:boolean;includeTitle?:boolean}={}){
+ if(doc.settings.book?.enabled)return bookPrintHtml(doc);
  const layout=paginate(doc),s=doc.settings;const paragraphs=new Map(doc.paragraphs.map(p=>[p.id,p]));
  function rich(line:LayoutLine){if(line.kind==='Image'){const image=paragraphs.get(line.paragraphId)?.image;return image&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(image)?`<img alt="" src="${image}" style="height:180pt;width:100%;object-fit:contain">`:'';}if(line.continued)return escapeHtml(line.text);const p=paragraphs.get(line.paragraphId);if(!p||p.omitted)return escapeHtml(line.text);const bounds=[...new Set([line.from,line.to,...p.marks.flatMap(m=>[Math.max(line.from,Math.min(line.to,m.from)),Math.max(line.from,Math.min(line.to,m.to))])])].sort((a,b)=>a-b);return bounds.slice(0,-1).map((start,i)=>{const end=bounds[i+1];const marks=Object.assign({},...p.marks.filter(m=>m.from<=start&&m.to>=end));const css=`${marks.bold?'font-weight:bold;':''}${marks.italic?'font-style:italic;':''}${marks.underline||marks.strike?'text-decoration:'+ [marks.underline?'underline':'',marks.strike?'line-through':''].filter(Boolean).join(' ')+';':''}${marks.color?'color:'+escapeHtml(marks.color)+';':''}`;return `<span style="${css}">${escapeHtml(p.text.slice(start,end))}</span>`;}).join('');}
  const fields=(text:string,label:string)=>escapeHtml(text.replace(/\{page\}/g,label).replace(/\{title\}/g,doc.title).replace(/\{date\}/g,new Date().toLocaleDateString()));

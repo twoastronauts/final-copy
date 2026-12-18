@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.23
+
+- Add Bold, Italic and Underline to editable context menus and selected-text word/phrase occurrence counts.
+- Add a Script/Book switch with independent book content, custom trim dimensions, live single pages or fixed facing spreads, and front/back cover images.
+- Add novel typography, headings, alignment, paragraph/page spacing, binding margin, running headers, page numbering and PDF/print output at the chosen trim size.
+- Store book settings and rich content in Final Copy FDX extension data alongside the screenplay.
+
 ## 1.0.22
 
 - Tint typewriter paper through seven smoothly blended daily lighting phases, with warmer mornings and blue nights.
