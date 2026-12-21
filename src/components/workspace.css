@@ -158,6 +158,7 @@
 .app .book-find span{min-width:80px;text-align:center;font-variant-numeric:tabular-nums}
 .app .book-flow .book-match,.app .book-workspace:has(.book-find) .book-flow ::selection{background:#f7d680;color:#17211f}
 .app .book-sheet{box-shadow:var(--paper-shadow)}
+.publish-dialog{display:grid;gap:12px}.publish-summary{display:flex;gap:10px;align-items:center;background:var(--active);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--ink)}.publish-summary div{display:grid;gap:3px}.publish-summary span,.publish-note{color:var(--muted);font-size:12px}.publish-grid{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;color:var(--muted);font-size:12px}.publish-grid strong{color:var(--ink)}.check-row{display:flex;gap:8px;align-items:center;font-size:12px}.publish-preview{height:310px;overflow:hidden;border:1px solid var(--border);border-radius:8px;background:#dfe2e4}.publish-preview iframe{width:100%;height:100%;border:0;background:white}
 @media(max-width:1020px){
  .app .book-tools{gap:5px;padding-inline:8px}
  .app .book-tools input[type=number]{width:60px}
