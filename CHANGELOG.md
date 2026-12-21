@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.24
+
+- Start a screenplay or book, filter recent files and recover drafts from a redesigned welcome screen. Refresh light, dark and midnight workspace colors, document tabs and navigation.
+- Save the focused split script and identify tabs by their filenames. Cycle documents with Ctrl+Tab or Ctrl+Shift+Tab, close with Ctrl+W and jump to pages with Ctrl+G.
+- Search book text using Ctrl+F, move between hits with Enter and Shift+Enter, jump between spreads and see active formatting. Protect independent book edits during screenplay undo.
+- Handle custom trim sizes and binding margins, improve selected phrase counts and skip the production metadata notice for plain scripts.
+
 ## 1.0.23
 
 - Add Bold, Italic and Underline to editable context menus and selected-text word/phrase occurrence counts.

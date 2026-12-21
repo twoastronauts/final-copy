@@ -35,7 +35,7 @@ export interface EditorHandle {
  command(name:string):void;
  setKind(kind:string):void;
  insertText(text:string):void;
- selectParagraph(id:string):void;
+ selectParagraph(id:string,offset?:number):void;
  selectedText():string;
  focus():void;
 }
@@ -110,9 +110,9 @@ export const ScreenplayEditor=forwardRef<EditorHandle,Props>(function Screenplay
   },
   setKind(kind){const v=viewRef.current;if(v){v.dispatch(reformat(v.state.tr,kind));v.focus();}},
   insertText(text){const v=viewRef.current;if(v){v.dispatch(v.state.tr.insertText(text).scrollIntoView());v.focus();}},
-  selectParagraph(id){
+  selectParagraph(id,offset=0){
    const v=viewRef.current;if(!v)return;
-   v.state.doc.forEach((n,pos)=>{if(n.attrs.id===id)v.dispatch(v.state.tr.setSelection(TextSelection.create(v.state.doc,pos+1)).scrollIntoView());});v.focus();
+   v.state.doc.forEach((n,pos)=>{if(n.attrs.id===id)v.dispatch(v.state.tr.setSelection(TextSelection.create(v.state.doc,pos+1+Math.min(n.content.size,Math.max(0,offset)))).scrollIntoView());});v.focus();
   },
   selectedText(){const v=viewRef.current;return v?v.state.doc.textBetween(v.state.selection.from,v.state.selection.to,'\n'):'';},
   focus(){viewRef.current?.focus();}

@@ -136,7 +136,9 @@ export function importFdx(content:string):ImportResult {
  readNativeProduction(root,doc,nodes);
  doc.sourceXml=content;doc.sourceParagraphIds=doc.paragraphs.map(p=>p.id);
  if(doc.settings.font!=='Courier Prime')issues.push({code:'FONT',severity:'warning',message:'Requested font: '+doc.settings.font+'. Unavailable fonts fall back to Courier Prime and may change line breaks.'});
- if(!extension)issues.push({code:'FDX_METADATA',severity:'warning',message:'Advanced production and planning data is retained in the source XML. Check edited files in Final Draft before production use.'});
+ const advanced=children(root).some(child=>!['Content','TitlePage','PageLayout','ElementSettings','HeaderAndFooter','FinalCopyData','SmartType','SpellCheck'].includes(child.nodeName))
+  ||nodes.some(p=>children(p).some(child=>!['Text','Tab','LineBreak'].includes(child.nodeName))||p.hasAttribute('Number')||p.hasAttribute('RevisionID')||children(p,'Text').some(t=>t.hasAttribute('RevisionID')||t.hasAttribute('TagNumber')));
+ if(!extension&&advanced)issues.push({code:'FDX_METADATA',severity:'warning',message:'Advanced production and planning data is retained in the source XML. Check edited files in Final Draft before production use.'});
  return {document:doc,report:{preservedUnknown:true,issues}};
 }
 function child(parent:Element,name:string){const found=first(parent,name);if(found)return found;const el=parent.ownerDocument!.createElement(name);parent.appendChild(el);return el;}
