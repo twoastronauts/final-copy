@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0
+## 1.1.1
 
 - Choose Screenplay, Book or Document from the welcome screen. Filter and sort the library, or use Ctrl+K / Command+K to find commands and open tabs.
 - Search scenes by character, summary, heading or notes. Navigate long manuscripts with chapter search, statistics and direct moves.
