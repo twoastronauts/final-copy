@@ -1,6 +1,6 @@
 {
   "name": "final-copy",
-  "version": "1.0.24",
+  "version": "1.1.0",
   "description": "An independent, local-first screenplay editor for Windows",
   "private": true,
   "license": "GPL-3.0-only",
@@ -20,6 +20,7 @@
   "dependencies": {
     "@xmldom/xmldom": "^0.8.11",
     "dictionary-en": "^4.0.0",
+    "fflate": "^0.8.4",
     "lucide-react": "^0.468.0",
     "nspell": "^2.1.5",
     "pdfjs-dist": "^6.4.299",

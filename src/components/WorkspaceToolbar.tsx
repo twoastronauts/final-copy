@@ -4,7 +4,7 @@ import {ChevronDown,GripVertical,FolderClock} from 'lucide-react';
 import './workspace-toolbar.css';
 type Tool={id:string;label:string;icon:ElementType;large?:boolean;active?:boolean};
 const toggle=(id:string)=>id==='toggle-title'||id==='toggle-mark';
-const keys:Record<string,string>={strike:'Ctrl+Shift+X',copy:'Ctrl+C',cut:'Ctrl+X',paste:'Ctrl+V',undo:'Ctrl+Z',redo:'Ctrl+Shift+Z','select-all':'Ctrl+A',new:'Ctrl+N',open:'Ctrl+O',save:'Ctrl+S','save-as':'Ctrl+Shift+S',find:'Ctrl+F',pdf:'Ctrl+Shift+P',print:'Ctrl+P',dual:'Ctrl+Alt+D',note:'Ctrl+J',template:'Ctrl+Shift+N',bold:'Ctrl+B',italic:'Ctrl+I',underline:'Ctrl+U',thesaurus:'Ctrl+Shift+D',help:'F1'};
+export const keys:Record<string,string>={strike:'Ctrl+Shift+X',copy:'Ctrl+C',cut:'Ctrl+X',paste:'Ctrl+V',undo:'Ctrl+Z',redo:'Ctrl+Shift+Z','select-all':'Ctrl+A',new:'Ctrl+N',open:'Ctrl+O',save:'Ctrl+S','save-as':'Ctrl+Shift+S',find:'Ctrl+F',pdf:'Ctrl+Shift+P',print:'Ctrl+P',dual:'Ctrl+Alt+D',note:'Ctrl+J',template:'Ctrl+Shift+N',bold:'Ctrl+B',italic:'Ctrl+I',underline:'Ctrl+U',thesaurus:'Ctrl+Shift+D',help:'F1'};
 type Props={recent:string[];openRecent:(path:string)=>void;shortcuts:Record<string,string>;groups:Record<string,{label:string;tools:Tool[]}[]>;groupsOrder:string[];tab:string;setTab:(tab:string)=>void;classic:boolean;setClassic:(v:boolean)=>void;floating:boolean;setFloating:(v:boolean)=>void;hasDoc:boolean;kind:string;kinds:string[];setKind:(v:string)=>void;command:(id:string)=>void;};
 export function WorkspaceToolbar(p:Props){
  const [menu,setMenu]=useState(''),[position,move]=useState({left:60,top:120});

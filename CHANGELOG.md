@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Choose Screenplay, Book or Document from the welcome screen. Filter and sort the library, or use Ctrl+K / Command+K to find commands and open tabs.
+- Search scenes by character, summary, heading or notes. Navigate long manuscripts with chapter search, statistics and direct moves.
+- Start books on a right-hand page and documents on single pages. Set page dimensions, guides and typography. Edit illustrated manuscripts, contents and planning cards.
+- Import DOCX and ODT drafts into a new project. Export books and documents as DOCX with headings, lists, illustrations and captions. Keep private annotations out of Word exports.
+- Fix the Windows installation check for Ribbon and Classic layouts.
+
 ## 1.0.24
 
 - Start a screenplay or book, filter recent files and recover drafts from a redesigned welcome screen. Refresh light, dark and midnight workspace colors, document tabs and navigation.

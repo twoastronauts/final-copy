@@ -1,0 +1,54 @@
+/* The manuscript list stays navigable at both 100% and high display scaling. */
+.book-workspace .book-outline.studio-outline,.studio-outline .outline-list,.studio-outline .proof-picks{scrollbar-width:thin;scrollbar-color:#637a86 transparent;overflow:auto;overscroll-behavior:contain}
+.studio-outline>*{flex-shrink:0}
+.studio-outline .outline-list{flex:1 1 auto;min-height:94px}
+.studio-outline .outline-search{display:flex;align-items:center;gap:7px;margin:8px;padding:0 7px;border-radius:5px;background:#243945;color:#bcd0dc;border:1px solid #ffffff18}
+.studio-outline .outline-search:focus-within{border-color:#67c7e7}
+.book-workspace .studio-outline .outline-search input{width:0;min-width:0;flex:1;border:none;color:white;background:none;box-shadow:none;font:inherit;font-size:12px;padding:7px 0;outline:none}
+.studio-outline .outline-search input::placeholder{color:#bcd0dc}
+.book-workspace .studio-outline .outline-search button{display:grid;place-items:center;padding:4px;margin-right:-4px}
+.studio-outline .outline-results [role=status]{padding:5px 12px 9px;font-size:12px;color:#c6d5df}
+.studio-outline :is(button,summary):focus-visible{outline:2px solid #6ee1ff;outline-offset:-2px}
+.book-workspace .studio-outline>strong button{display:grid;place-items:center;background:#117fa4;color:white;padding:4px;border-radius:6px}
+.book-workspace .studio-outline>strong button:hover{background:#1198bd}
+.studio-outline summary small{float:right;color:#c6d5df;font-size:11px;font-weight:400}
+.book-workspace .studio-outline :is(details,.outline-results) button{display:flex;align-items:center;width:100%;text-align:left;font-size:12px;gap:8px;min-height:33px;padding:7px 11px;line-height:1.45;border-radius:0}
+.book-workspace .studio-outline .chapter-label{color:inherit;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-outline .outline-list button small{min-width:13px;font-variant-numeric:tabular-nums;color:#c5dae3}
+.studio-outline .outline-list button svg{flex:none;color:#a4bfcf}
+.studio-outline .outline-list .row-words{font-variant-numeric:tabular-nums;font-size:11px;font-weight:400;color:#c5dae3;position:relative;min-width:14px;text-align:right}
+.studio-outline .outline-level-1 .row-words svg{position:absolute;right:0;top:50%;transform:translateY(-50%);opacity:0}
+.studio-outline .outline-level-1[draggable=true]:hover .row-words{color:transparent}
+.studio-outline .outline-level-1[draggable=true]:hover .row-words svg{opacity:1;color:white;cursor:grab}
+.book-workspace .studio-outline button.outline-level-2{padding-left:34px;font-size:11.5px;opacity:.85}
+.book-workspace .studio-outline button[data-drop=true]{background:#246382;box-shadow:inset 0 -2px #41cbf1}
+.studio-outline .chapter-context{padding:9px 12px 0;font-size:11px;line-height:1.6;color:#c5dae3;border-top:1px solid #ffffff1c;font-variant-numeric:tabular-nums}
+.studio-outline .chapter-context b{display:block;font-size:12px;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-workspace .studio-outline .chapter-tools{display:flex;flex-wrap:nowrap;gap:1px;padding:6px;margin:0;justify-content:space-between}
+.book-workspace .studio-outline .chapter-tools>button{display:grid;place-items:center;flex:1;min-width:0;min-height:30px;padding:4px}
+.book-workspace .studio-outline .chapter-tools button:not(:disabled):hover{background:#496474;box-shadow:none;border-radius:4px}
+.book-workspace .studio-outline .chapter-tools button:disabled{cursor:default;opacity:.35;background:none;box-shadow:none}
+.studio-outline .remove-confirm{padding:0 5px;overflow-wrap:anywhere;font-size:12px;width:100%;min-width:0}
+.studio-outline .remove-confirm p{margin:0 0 6px;line-height:1.5;max-height:80px;overflow:auto}
+.studio-outline .remove-confirm select{width:100%;min-width:0;margin:5px 0;padding:5px;color:#243945;background:white;font-size:12px}
+.book-workspace .studio-outline .remove-confirm button{padding:6px 10px;font-size:12px}
+.book-workspace .studio-outline .remove-confirm button:last-child{background:#117fa4;color:white}
+.book-workspace .studio-outline .remove-confirm[role=group] button:last-child{background:#973941}
+.studio-outline .proof-picks{max-height:min(28vh,280px)}
+.studio-outline .proof-chapters label{display:flex;align-items:center;gap:6px;font-size:12px;overflow-wrap:anywhere;padding:5px 8px}
+.studio-outline .proof-chapters input{flex:none}
+.book-workspace .studio-outline footer{padding:10px 12px;font-size:11px;font-variant-numeric:tabular-nums;border-top:1px solid #ffffff0c}
+@media(max-height:620px){
+ .book-workspace .studio-outline footer{display:none}
+ .studio-outline .outline-search{margin:4px 8px}
+ .studio-outline .proof-picks{max-height:100px}
+}
+.writing .book-flow h1.book-matter:before{content:none;counter-increment:none}
+.book-flow nav.book-generated-contents{margin:1em 0;white-space:normal}
+.book-workspace .book-flow .book-generated-contents button{
+ display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;
+ color:inherit;font:inherit;line-height:1.7;background:none;border:0;padding:0;box-shadow:none;
+ cursor:pointer;break-inside:avoid;
+}
+.book-workspace .book-flow .book-generated-contents button:hover{color:#06789d;text-decoration:underline}
+.book-workspace .book-flow .book-generated-contents .toc-sub{padding-left:1.4em;font-size:.9em}

@@ -1,0 +1,79 @@
+/* The same shelf adapts to the welcome screen and a smaller library panel. */
+.start-screen .start-library { padding:clamp(24px,6vh,60px) clamp(20px,4vw,74px) }
+.start-screen .start-library .start-inner.recent-content { height:min(80vh,900px); max-width:880px }
+.start-library .recent-content { container-type:inline-size }
+.recent-bar { display:flex; gap:12px; align-items:stretch; margin-bottom:16px }
+.recent-bar .file-filter { flex:1; min-width:0; margin:0 }
+.recent-bar .file-filter button { padding:3px }
+.recent-switch {
+ display:flex; gap:2px; align-items:stretch; padding:3px;
+ border:1px solid var(--border); border-radius:8px; background:var(--chrome)
+}
+.recent-bar .recent-switch button {
+ color:var(--muted); padding:7px 10px; gap:6px; font-weight:500; font-size:12px; border-radius:5px;
+}
+.recent-bar .recent-switch svg { color:inherit }
+.recent-bar .recent-switch button[aria-pressed=true] {
+ color:var(--accent); background:var(--panel); box-shadow:0 1px 3px #062e2330,0 0 0 1px var(--hairline)
+}
+.recent-content .start-list { padding:2px 5px 6px 2px; scrollbar-gutter:stable }
+.recent-rows .recent-file>span { flex:1 }
+.recent-rows .recent-file time { font:12px 'Segoe UI',sans-serif; color:var(--muted); white-space:nowrap }
+.recent-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,137px),1fr)); gap:10px 6px }
+.recent-grid button.library-card {
+ display:flex; flex-direction:column; gap:0; min-width:0; padding:9px 8px 11px;
+ align-items:stretch; font-size:13px; text-align:left; border-radius:8px;
+}
+.recent-grid button.library-card:is(:hover,:focus-visible) { background:var(--hover); color:var(--accent) }
+.recent-grid .library-card .recent-art {
+ display:flex; justify-content:center; align-items:center; width:100%; aspect-ratio:1/1.25;
+ container-type:inline-size; margin-bottom:12px; padding:9px; border:1px solid var(--hairline); border-radius:6px;
+ background:linear-gradient(150deg,var(--chrome),var(--workspace))
+}
+.recent-grid .library-card .recent-art>span {
+ height:100%; max-width:100%; max-height:128cqw; padding:8% 7%;
+ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+ white-space:normal; box-shadow:var(--paper-shadow),0 3px 5px #162f2524; word-break:break-word;
+ transition:transform .18s ease; text-align:center; text-wrap:balance;
+}
+.recent-grid .recent-caption { font-weight:600; line-height:1.45 }
+.recent-grid button.library-card small { display:flex; align-items:center; gap:5px; font-size:11px; margin-top:3px }
+.recent-grid .library-card .recent-art .script-mini {
+ background:white; color:#272624; font:5.9cqw/1.3 'Courier Prime',monospace;
+ aspect-ratio:8.5/11; border:1px solid #20252e10; padding-bottom:27%
+}
+.script-mini b { font-size:7.4cqw; margin-bottom:10%; text-transform:uppercase; max-height:52%; overflow:hidden }
+.script-mini i,.script-mini em { font-style:normal; overflow:hidden; max-height:22% }
+.recent-grid .library-card .recent-art .book-mini {
+ height:auto; width:auto; max-height:100%; padding:0; border-radius:1px 4px 4px 1px;
+ color:#fff9ec; font:normal 11cqw/1.08 Georgia,serif; isolation:isolate; flex:none;
+}
+.book-mini img { width:100%; height:100%; object-fit:cover }
+.book-mini::after {
+ content:''; inset:0; position:absolute; pointer-events:none;
+ background:linear-gradient(90deg,#0003,#ffffff10 3%,#0002 5%,#fff1 7%,transparent 11%)
+}
+.book-mini b { font-weight:400; padding-inline:12%; max-height:62%; overflow:hidden }
+.book-mini i { width:19%; border-top:1px solid #ffecc99c; margin-block:9% }
+.book-mini em { font:600 5.7cqw/1.4 'Segoe UI',sans-serif; max-height:18%; overflow:hidden; padding-inline:10% }
+.book-mini::before { content:''; position:absolute; inset:6% 8% 6% 11%; border:1px solid #fff9ec50; z-index:-1 }
+@media(prefers-reduced-motion:no-preference){
+ .recent-grid .library-card:is(:hover,:focus-visible) .recent-art>span { transform:translateY(-2px) }
+}
+@container(max-width:485px){
+ .recent-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,126px),1fr)) }
+ .recent-bar { gap:7px }
+ .recent-bar .recent-switch button { padding-inline:7px }
+ .recent-bar .file-filter { padding-inline:8px }
+}
+@container(max-width:360px){
+ .recent-bar { flex-wrap:wrap }
+ .recent-bar .file-filter { flex-basis:100% }
+}
+@media(max-height:740px){
+ .start-screen .start-library { padding-block:18px }
+ .start-screen .start-library .start-inner.recent-content { height:86vh }
+ .recent-grid { row-gap:4px }
+ .recent-grid button.library-card { padding-block:5px }
+ .recent-grid .library-card .recent-art { margin-bottom:6px }
+}

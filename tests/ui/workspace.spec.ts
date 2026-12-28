@@ -17,6 +17,7 @@ test('book search selects the right text without altering screenplay content',as
  await expect(search).toHaveCount(0);
  await page.keyboard.press('Control+g');
  await expect(page.getByLabel('Go to page',{exact:true})).toBeFocused();
+ await page.getByTitle('Page design',{exact:true}).click();
  const width=page.getByLabel('Book width',{exact:true});
  await width.fill('');
  await width.pressSequentially('12');

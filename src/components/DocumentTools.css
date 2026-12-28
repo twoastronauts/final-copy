@@ -1,0 +1,24 @@
+.app .book-workspace .studio-head .word-download{
+ display:inline-flex;gap:6px;align-items:center;justify-content:center;width:auto;flex:none;
+ padding:4px 10px;height:28px;background:#e7f4f9;color:#086e94;font-size:12px;font-weight:600
+}
+.app .book-workspace .studio-head .word-download:hover{background:#d5ebf4}
+.app .book-workspace .studio-head .word-download svg{width:14px}
+.app .document-workspace .studio-center .book-tools select{width:110px}
+.app .document-workspace .studio-center .book-tools button:disabled{opacity:.45}
+.document-workspace .document-output header{display:flex;align-items:center;justify-content:space-between}
+.document-workspace .document-output section{display:grid;gap:8px;margin-top:16px}
+.document-workspace .document-output p{margin:0;color:#526675;font-size:12px;line-height:1.5}
+.document-workspace.writing .book-flow{padding-top:54px;font-family:var(--book-font),sans-serif}
+.document-workspace.writing .book-flow h1{font:700 1.7em/1.2 var(--book-font),sans-serif;color:inherit;padding:0;margin:1em 0 .6em}
+.document-workspace.writing .book-flow h1:before{content:none}
+.document-workspace.writing .book-flow h1:first-child{margin-top:0}
+.book-workspace .book-flow>p[data-list]{display:list-item;margin-left:2em;text-indent:0;list-style:disc}
+.book-workspace .book-flow>:not([data-list=number]){counter-reset:ordered}
+.book-workspace .book-flow>p[data-list=number]{counter-increment:ordered}
+.book-workspace .book-flow>p[data-list=number]::marker{content:counter(ordered) ".  "}
+.book-workspace .book-flow>p[data-list]:only-child:has(>br:only-child):before{content:none}
+@container (width < 605px){
+ .app .book-workspace .studio-head .word-download svg{display:none}
+ .app .book-workspace .studio-head .word-download{padding:4px 6px}
+}

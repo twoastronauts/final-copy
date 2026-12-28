@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.book-flow figure.book-illustration {
+ display:flex; flex-direction:column; break-inside:avoid;
+ max-height:calc(var(--book-text-height) * .75); cursor:pointer;
+}
+.book-flow figure.book-illustration img {
+ display:block; flex-shrink:1; min-height:0; object-fit:contain;
+ max-height:calc(var(--book-text-height) * .75);
+}
+.book-flow figure.book-illustration figcaption {flex:none; line-height:1.25; padding:.4em 0}
+.book-flow figure.book-illustration:is(:hover,.ProseMirror-selectednode) img {
+ outline:2px solid #178ac8; outline-offset:-2px;
+}
+.app .illustration-dialog {
+ color-scheme:light; background:#fff; color:#223947; padding:0; margin:auto;
+ width:min(700px,94vw); max-height:92vh; overflow:auto; border:0;
+ border-radius:10px; box-shadow:0 12px 70px #13263350;
+ font:13px 'Segoe UI',sans-serif;
+}
+.illustration-dialog::backdrop {background:#10203070}
+.illustration-dialog :is(header,footer) {padding:14px 20px;display:flex;align-items:center;gap:8px}
+.illustration-dialog header {border-bottom:1px solid #e3e9ed;justify-content:space-between}
+.illustration-dialog footer {border-top:1px solid #e3e9ed;justify-content:flex-end}
+.illustration-dialog h2 {font-size:16px;font-weight:600;margin:0}
+.illustration-settings {display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:20px}
+.illustration-stage,.illustration-fields {display:flex;flex-direction:column;min-width:0;gap:14px}
+.illustration-stage {align-items:center}
+.illustration-stage figure {
+ margin:0; width:100%; flex:1; background:#eef2f5; border-radius:6px;
+ display:flex; flex-direction:column; justify-content:center; min-height:190px;
+}
+.illustration-stage img {max-height:230px; object-fit:contain; max-width:100%}
+.illustration-stage figcaption {font:italic 14px/1.3 Georgia,serif;padding:8px;overflow-wrap:anywhere}
+.illustration-fields label {display:grid;gap:7px;font-weight:600}
+.illustration-fields output {float:right;font-variant-numeric:tabular-nums}
+.illustration-align {display:flex;gap:5px}
+.illustration-align button {flex:1}
+.illustration-fields input[type=range] {accent-color:#007eaa;min-width:0;width:100%;margin:0;padding:0}
+.app .illustration-dialog :is(input[type=text],textarea,button) {
+ font:13px 'Segoe UI',sans-serif; color:#223947; background:white; border:1px solid #cedbe3;
+ padding:8px 10px; border-radius:5px;
+}
+.illustration-fields :is(input,textarea) {width:100%;min-width:0;resize:vertical}
+.illustration-dialog button {display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.app .illustration-dialog button:is([aria-pressed=true],:hover) {color:#005f84;background:#e9f7fd;border-color:#59abd1}
+.app .illustration-dialog header button {border:0}
+.app .illustration-dialog button.apply-picture {background:#087fa8;border-color:#087fa8;color:white}
+.app .illustration-dialog button.apply-picture:hover {background:#09688d}
+.app .illustration-dialog button.remove-picture {color:#a6303e;margin-right:auto;border:0}
+.illustration-dialog [role=alert] {padding:0 20px;color:#a6303e}
+@media(max-width:590px){
+ .illustration-settings {grid-template-columns:1fr;gap:12px}
+ .illustration-stage figure {min-height:110px}
+ .illustration-stage img {max-height:140px}
+}

@@ -14,7 +14,13 @@ On Windows, run the installer. On Mac, open the disk image and drag Final Copy i
 
 ## About Final Copy
 
-Final Copy is an independent, GPL-licensed screenplay editor for Windows and macOS. Start a screenplay, type a scene heading and press Enter to write action. Tab from action to a character cue, then press Enter for dialogue. Try the original **The Last Light** screenplay from the welcome screen.
+Final Copy is an independent, GPL-licensed writing studio for Windows and macOS. Choose a workspace from the welcome screen. Press **Ctrl+K** or **⌘K** to find a command or switch between open drafts.
+
+- **Screenplay** — Tab from action to a character cue and press Enter for dialogue. Search the scene navigator by heading, scene number or @speaker with Ctrl+Shift+F.
+- **Book** — Start on a right-hand page, move through facing spreads and switch to continuous writing when you want to focus on the text. Manage chapters, illustrations, page design, and a linked table of contents. Export EPUB, PDF or DOCX.
+- **Document** — Start with a single Letter page. Use headings, lists and illustrations, then export a PDF or an editable Word document. Book and Document share one manuscript. Script has its own content.
+
+Open a DOCX or ODT to import a copy. Import focuses on headings, paragraphs and basic formatting. Check images, tables, revisions and advanced styles in the original before sharing. DOCX export excludes book covers, private notes and planning cards.
 
 The Windows manual and official screenplay templates guide development. Exact Final Draft 13 appearance, pagination, production interchange and keyboard behavior across every case remain unverified. See the [compatibility matrix](docs/compatibility.md) and [manual topic inventory](docs/manual-index.md).
 
@@ -24,7 +30,7 @@ The Windows manual and official screenplay templates guide development. Exact Fi
 
 ## Keeping drafts
 
-Ctrl+S saves your screenplay. Save As offers FDX and FCX, the Final Copy extension for the same XML format. Existing files are replaced through a temporary file and the previous contents are kept alongside them with a .bak suffix. If the source changes on disk, Save reports the conflict and lets you save a separate copy.
+Ctrl+S saves your editable project. Book and document content is stored in Final Copy extensions inside the XML, so use DOCX, PDF or EPUB to share those manuscripts. Save As offers FDX and FCX, the Final Copy extension for the same XML format. Existing files are replaced through a temporary file and the previous contents are kept alongside them with a .bak suffix. If the source changes on disk, Save reports the conflict and lets you save a separate copy.
 
 The **AutoSave** switch beside Save defaults to On and remembers your choice across restarts for all scripts. Turning it off pauses automatic versions while retaining crash recovery and manual saves. Use Ctrl+S to update the original file.
 

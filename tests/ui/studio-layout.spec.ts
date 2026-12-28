@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';
+test('switching boards preserves the manuscript and editable cards',async({page})=>{
+ await page.goto('/');
+ const click=(name:string)=>page.getByRole('button',{name,exact:true}).click();
+ await click('New book');
+ const book=page.getByRole('textbox',{name:'Book text'});
+ await expect(book).toBeVisible();
+ await page.screenshot({path:'.local/write-check.jpg'});
+ await book.click();await page.keyboard.insertText('A winter morning.');
+ await click('Planning');
+ await page.getByLabel('Search templates').fill('midpoint');
+ await expect(page.getByText('Add Romance')).toHaveCount(0);
+ await click('Add Three acts');
+ await page.getByLabel('Card notes').first().fill('Snow');
+ await page.screenshot({path:'.local/board-check.jpg'});
+ await click('Manuscript');await expect(book).toContainText('A winter morning.');
+ await click('Planning');await expect(page.getByLabel('Card notes').first()).toHaveValue('Snow');
+ await click('Manuscript');await page.getByTitle('Goals & insights').click();
+ await expect(page.getByLabel('Target words')).toBeVisible();
+});
+test('adding front matter preserves the first chapter',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'New book',exact:true}).click();
+ const book=page.getByRole('textbox',{name:'Book text'});
+ await book.click();await page.keyboard.insertText('Snow fell.');
+ await page.getByRole('button',{name:'Copyright',exact:true}).click();
+ await expect(book.locator('h1')).toHaveText(['Copyright','Chapter 1']);
+ await expect(book.locator('h1').last().locator('+ p')).toHaveText('Snow fell.');
+ await page.getByTitle('Export',{exact:true}).click();
+ await expect(page.getByText('Print interior without covers')).toBeVisible();
+});

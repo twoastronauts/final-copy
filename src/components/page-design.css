@@ -1,0 +1,115 @@
+.app .book-workspace{
+ --panel:#fff;--ink:#263845;--border:#dce3e7;--muted:#607380;--chrome:#fff;--hover:#eaf4f8;--accent:#047fa9;
+ --paper-desk:#e6ebee;
+ color-scheme:light;color:var(--ink)
+}
+.app .book-workspace :is(input,select,textarea){color:var(--ink);background-color:white}
+.app .book-workspace :is(input,select,textarea,button):focus-visible{outline:2px solid #269dcb;outline-offset:1px}
+.app .book-workspace :is(.studio-head,.studio-rail,.studio-right) button:disabled{opacity:.4}
+.app .book-workspace .studio-head{gap:8px;flex:none;z-index:8;background:white}
+.app .book-workspace .studio-head>input{font-weight:600;text-align:center;color:#435968}
+.studio-head .studio-modes,.studio-foot,.foot-actions,.view-controls{display:flex;align-items:center;gap:2px}
+.studio-head .studio-modes{background:#eff3f5;padding:3px;border-radius:7px}
+.book-workspace .studio-head :is(.studio-modes button,.design-trigger){
+ display:inline-flex;width:auto;gap:6px;align-items:center;justify-content:center;white-space:nowrap;
+ height:27px;border-radius:5px;padding:3px 10px;font-size:12px;color:#526877;font-weight:500
+}
+.app .studio-head .studio-modes button[aria-pressed=true]{background:#fff;color:#007da6;box-shadow:0 1px 3px #162e441f}
+.app .studio-head .design-trigger{background:#f1f5f6;font-variant-numeric:tabular-nums}
+.app .studio-head .design-trigger svg{width:14px}
+.studio-head .studio-options{border-radius:10px;max-height:60vh;overflow:auto}
+.app .studio-head .studio-options button{display:flex;justify-content:flex-start;padding:8px 10px;gap:6px}
+.app .studio-center{container-type:inline-size;position:relative}
+.app .studio-center[hidden]{display:none}
+.app .studio-center .book-tools{flex:none;align-items:center;gap:5px;padding:6px 12px;justify-content:center;background:#fbfcfd}
+.app .studio-center .book-tools :is(button,select){height:29px;border-radius:5px;white-space:nowrap}
+.app .studio-center .book-tools button{color:#405563;background:none;border-color:transparent}
+.app .studio-center .book-tools .book-group{padding:0 6px;gap:1px;display:inline-flex;border-left:1px solid #dae2e6}
+.app .studio-center .book-tools button:is(:hover,[aria-pressed=true]){background:#deeff6;color:#046d94}
+.app .studio-center .book-tools select{width:128px;color:#294456}
+.app .book-workspace:not(.writing) .book-viewport{min-height:0;overflow:auto;scrollbar-gutter:auto;display:flex;justify-content:safe center;align-items:safe center;background:var(--paper-desk);padding:22px;overscroll-behavior:contain}
+.app .book-workspace:not(.writing) .book-viewport.with-rulers{padding:42px}
+.app .book-workspace:not(.writing) .book-window{box-shadow:none;overflow:clip;overflow-clip-margin:14px}
+.app .book-workspace:not(.writing) .book-window:has(.page-rule){overflow-clip-margin:26px}
+.book-workspace:not(.writing) .book-sheet{box-shadow:0 0 0 1px #32465220,0 2px 4px #26374a14,0 12px 22px -10px #24394342}
+.book-workspace:not(.writing) .book-flow{caret-color:#087eac}
+.book-workspace:not(.writing) .book-flow>p:only-child:has(>br:only-child):before{content:'Start writing...';float:left;height:0;pointer-events:none;color:#a0a7ae;text-indent:0}
+.book-workspace .book-sheet .trim-guide{position:absolute;pointer-events:none}
+.book-workspace .page-rule{position:absolute;background:#f8fafc;pointer-events:none;color:#526470}
+.page-rule i,.page-rule b{position:absolute;font-style:normal;font-weight:400;font-family:'Segoe UI',sans-serif;line-height:1}
+.rule-width{top:calc(-1 * var(--rule-size));width:100%;height:var(--rule-size)}
+.rule-height{left:calc(-1 * var(--rule-size));height:100%;width:var(--rule-size)}
+.rule-width i{bottom:0;height:24%;border-left:1px solid #8799a5}
+.rule-height i{right:0;width:24%;border-top:1px solid #8799a5}
+.rule-width i:nth-child(4n+1){height:66%}
+.rule-height i:nth-child(4n+1){width:66%}
+.rule-width b{bottom:30%;left:3px}
+.rule-height b{left:0;top:2px}
+.studio-foot{flex:none;background:white;min-height:42px;padding:5px 10px;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid #d9e2e6}
+.app .studio-foot .book-pager{background:none;border:none;gap:5px;padding:0;font-size:12px}
+.app .studio-foot .book-pager span{display:none}
+.app .studio-foot .book-pager button,.studio-foot button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;box-shadow:none;color:#485f6b;min-height:28px;padding:5px 7px;border-radius:5px;font-size:12px}
+.app .studio-foot .book-pager input{width:48px;min-height:26px;padding:2px 4px;appearance:textfield}
+.studio-foot .book-pager input::-webkit-inner-spin-button{appearance:none}
+.studio-foot .view-controls button:nth-child(3){margin-left:7px;border-left:1px solid var(--border);border-radius:0}
+.studio-foot button[aria-pressed=true],.studio-foot button:hover:not(:disabled){background:#e1f2f8;color:#027ca8}
+.studio-foot button:disabled{opacity:.35}
+.book-warning{display:flex;justify-content:space-between;align-items:center;margin:0;background:#fff3d2;padding:8px 12px;color:#684b14}
+.app .book-main .book-desk{flex:none;width:clamp(265px,20vw,318px);background:white;padding:18px;box-shadow:-4px 0 14px #2a445809;overflow:auto;min-height:0;border-left:1px solid var(--border)}
+.app .book-desk :is(button,input,select,textarea){font-size:12px}
+.app .book-desk button{background:#f2f6f8;border:1px solid #dce4e9;box-shadow:none;color:#324c5c;border-radius:5px;padding:7px}
+.app .book-desk button:hover{background:#e2f1f6;color:#02658b}
+.app .book-desk button[aria-pressed=true]{border-color:#80bdd4;color:#066b94;background:#e8f7fc}
+.app .book-desk :is(input:not([type=checkbox]),select){width:100%;height:31px;border:1px solid #d8e0e5;border-radius:5px;padding:4px 7px;min-width:0}
+.app .book-desk label{font-size:12px;font-weight:500;color:#526675}
+.app .book-main .design-desk{padding:0}
+.design-desk header{display:flex;align-items:center;padding:9px 14px;gap:8px;background:white;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--border)}
+.app .design-desk header button{margin-left:auto;background:none;padding:4px;display:grid;place-items:center;border:none}
+.design-desk section{padding:15px 16px;border-bottom:1px solid var(--border)}
+.app .design-desk section h3{font-weight:650;color:#314554;font-size:13px;margin:0 0 10px;padding:0}
+.design-desk :is(.dimensions,.design-pair,.guide-tools){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:end}
+.design-desk .dimensions{grid-template-columns:1fr auto 1fr}
+.app .design-desk label{margin:9px 0 0}
+.app .design-desk :is(input,select){margin:4px 0 0}
+.design-desk .guide-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app .design-desk .guide-tools button{display:grid;justify-items:center;gap:5px;font-size:11px;padding:8px 3px}
+.app .style-swatches button{display:flex;align-items:center;gap:7px;padding:7px 8px;background:white;font-size:11px}
+.style-swatches span{font-size:19px}
+.app .design-desk .page-number-check{display:flex;align-items:center;gap:6px}
+.app .page-number-check input{margin:0;width:auto}
+.cover-well{align-self:stretch;text-align:center;display:flex;flex-direction:column;align-items:center}
+.app .cover-well button{background:none;border:none;font-size:11px}
+.app .cover-well button:first-child{display:grid;place-items:center;width:90%;border:1px dashed #b0c2cc;background:#f5f9fb;padding:0;overflow:hidden}
+.cover-well img{width:100%;height:100%;min-height:0;object-fit:cover}
+.studio-rail,.studio-right{overflow-y:auto;scrollbar-width:thin}
+@container (width < 830px){
+ .app .studio-center .book-tools{gap:1px;padding:5px 4px}
+ .app .studio-center .book-tools .book-group{padding:0 3px}
+ .app .studio-center .book-tools button:has(svg):not(.book-group button){font-size:0;gap:0}
+}
+@container (width < 605px){
+ .app .studio-center .book-pager button{font-size:0;gap:0}
+ .app .studio-center .studio-head .studio-modes button{font-size:0;gap:0}
+ .app .studio-center .studio-foot{justify-content:center}
+ .studio-foot .foot-actions{display:none}
+}
+@media(max-width:1000px){
+ .app .book-main{position:relative}
+ .app .book-main .book-desk{position:absolute;right:42px;top:0;bottom:0;max-height:none;z-index:16}
+}
+.library-overlay{width:min(970px,94vw);max-height:92vh;padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:15px;box-shadow:0 24px 88px #08121c3b}
+.library-overlay::backdrop{background:#1627317a;backdrop-filter:blur(3px)}
+.library-overlay .start-library{padding:24px 26px;min-height:0}
+.library-overlay .start-library .start-inner{max-width:none;height:min(70vh,710px)}
+.library-actions{display:flex;align-items:center;gap:8px;padding:16px 24px;background:var(--chrome);border-bottom:1px solid var(--border)}
+.library-actions button{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;color:var(--ink);font-size:13px}
+.library-actions button:last-child{margin-left:auto;background:none;border:none}
+.app .book-workspace{color-scheme:light}
+.app .book-workspace .studio-head .studio-more{flex:none}
+.app .book-workspace .studio-options button:hover{background:#e7f2f8}
+.app .book-workspace .studio-center .book-tools .book-group button{font-size:12px}
+.app .book-workspace .book-flow:focus{outline:none}
+
+.app .book-workspace .book-find{flex-wrap:wrap;gap:5px}
+.app .book-workspace .book-find input{width:clamp(100px,24%,300px)}
+.book-replace{flex-basis:100%;display:flex;gap:5px;justify-content:center}

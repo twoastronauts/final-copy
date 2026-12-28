@@ -1,0 +1,75 @@
+.book-workspace{--panel:#fff;--border:#e4e8ea;--ink:#29353e;color:#273641;background:white;font:13px 'Segoe UI',sans-serif}
+.book-workspace [hidden]{display:none!important}
+.studio-center{flex:1;display:flex;min-width:0;flex-direction:column;min-height:0}
+.studio-rail,.studio-right{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;padding:6px 3px;background:#23343e;color:#e8f2f6}
+.studio-right{color:#36414a;background:#fff;border-left:1px solid #e4e7e9}
+.book-workspace :is(.studio-rail,.studio-right,.studio-head,.book-outline,.plan-studio) button,.book-workspace .opening-title{background:none;border:0;box-shadow:none;color:inherit;cursor:pointer;border-radius:4px}
+.studio-rail button,.studio-right button,.studio-head button{width:36px;height:36px;display:grid;place-items:center;padding:0}
+.book-workspace :is(.studio-rail,.studio-right,.studio-head) svg{width:17px;height:17px}
+.studio-rail button:last-child,.studio-right button:last-child{margin-top:auto}
+.book-workspace .studio-rail button:is(:hover,[aria-pressed=true]){background:#1679aa}
+.book-workspace :is(.studio-right,.studio-head,.plan-studio section) button:is(:hover,[aria-pressed=true]){background:#e5f4fa;color:#007aa7}
+.studio-head,.plan-studio header{height:43px;flex:none;display:flex;align-items:center;border-bottom:1px solid #ebedef;padding:0 10px;position:relative}
+.studio-head>input,.plan-studio article input,.plan-studio article textarea{font:inherit;border:0;background:transparent;color:inherit;box-shadow:none;min-width:0;flex:1;padding:6px}
+.studio-head .studio-options{position:absolute;right:12px;top:39px;z-index:20;display:grid;background:white;width:220px;padding:12px;border:1px solid #ddd;box-shadow:0 5px 20px #172c4020}
+.studio-head .studio-options button{width:100%;display:block;text-align:left;padding:6px}
+.studio-options input{width:100%}
+.book-workspace .book-outline,.plan-studio nav{background:#30434e;color:#f4f8fa;border:0;width:clamp(182px,15vw,254px);padding:0;display:flex;flex-direction:column;overflow:auto;flex:none}
+.book-outline strong,.plan-studio nav strong{padding:0 12px;min-height:43px;display:flex;align-items:center;justify-content:space-between;font-size:15px;background:#344b59}
+.book-outline strong button{font-size:12px}
+.book-outline strong b,.plan-studio h2 svg{border-radius:50%;background:#12acd9;color:white;display:inline-grid;place-items:center;width:20px;height:20px;font-size:17px}
+.book-outline details summary{cursor:pointer;background:#384f5d;padding:9px 12px;font-size:12px;font-weight:600}
+.book-outline details button,.plan-studio nav button{width:100%;padding:12px;text-align:left;font-size:12px;overflow-wrap:anywhere;display:flex;align-items:center;gap:10px}
+.book-workspace :is(.book-outline,.plan-studio nav) button:is(:hover,[aria-current=true]){background:#195c83;box-shadow:inset 3px 0 #17b6e5;border-radius:0}
+.book-outline button span,.plan-studio nav small{margin-left:auto;color:#abc2cc}
+.book-outline .chapter-tools{display:flex;flex-wrap:wrap;margin:auto 5px 8px;gap:1px}
+.book-outline .chapter-tools button{font-size:11px;padding:6px;color:#d7e4e9}
+.book-outline button:disabled{opacity:.45}
+.book-outline footer{padding:16px;color:#b8cad3;font-size:12px}
+.writing .book-flow{max-width:62ch;color:#252729;padding:0 0 42vh;counter-reset:chapter}
+.writing .book-viewport{background:white;padding:0 8%;scroll-padding-top:60px}
+.writing .book-flow h1,.book-workspace .opening-title{display:block;width:100%;text-align:center!important;font:500 28px 'Segoe UI',sans-serif;color:#737c84;margin:0 auto;padding:clamp(50px,9vh,120px) 0 45px}
+.writing .book-flow h1:before,.opening-title:before{counter-increment:chapter;content:counter(chapter);display:block;font:normal 29px Georgia;color:#a4abb0;margin-bottom:40px}
+.opening-title:before{content:'1'}
+.writing .book-strip:has(.opening-title) .book-flow{counter-reset:chapter 1}
+.writing .book-flow>p:only-child:has(>br:only-child):before{content:'Begin writing here…';color:#a4aaae;float:left;height:0;pointer-events:none}
+.book-desk{width:clamp(240px,19vw,340px);background:white}
+.book-desk h3{font-size:15px;margin:0 0 20px;padding:8px 0;border:0}
+.book-desk input,.book-desk textarea,.plan-studio>section>header input{background:white;color:#273641;border:1px solid #dce3e6;padding:8px;border-radius:5px}
+.book-desk textarea{min-height:95px}
+.book-desk progress{width:100%;accent-color:#85ba38}
+.plan-studio{display:flex;flex:1;min-width:0;background:#f1f3f3}
+.plan-studio>section{flex:1;overflow:auto}
+.plan-studio>section>header{background:white;position:sticky;top:0;z-index:1;gap:16px;padding:0 22px}
+.plan-studio>section>header b{margin-right:auto;font-size:16px}
+.plan-studio section section{padding:16px 2.7%;border-bottom:1px solid #dce1e3}
+.plan-studio h2{display:flex;justify-content:space-between;align-items:center;font-size:21px;margin:8px 0 16px}
+.plan-studio h2 button{display:flex;align-items:center;gap:7px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.card-grid article{background:white;border-radius:6px;box-shadow:0 1px 4px #15263817;overflow:hidden}
+.card-grid article span{cursor:grab;color:#91a0aa}
+.card-grid article header{padding:0 6px;border:0}
+.card-grid article header input{font-weight:650}
+.card-grid article textarea{width:100%;min-height:108px;resize:vertical;padding:4px 13px;line-height:1.5}
+.plan-studio .plan-gallery{width:min(660px,82vw);padding:30px;background:#fff;color:#253641;border:0;border-left:12px solid #30434e;border-radius:6px}
+.plan-gallery::backdrop{background:#132431aa}
+.plan-gallery>button:first-child{float:right}
+.plan-gallery>div{border-top:1px solid #e2e6e7;padding:16px 0}
+.plan-studio .plan-gallery div button{background:#087fa8;color:white;padding:7px 12px}
+@media(max-width:900px){.studio-right button,.studio-rail button{width:29px}.book-desk{position:absolute;right:38px;max-height:75vh;z-index:15;box-shadow:0 4px 20px #18263421}.writing .book-viewport{padding:0 5%}}
+.plan-studio .plan-gallery[open]{display:grid;grid-template-columns:minmax(155px,24%) 1fr;width:min(890px,92vw);height:min(580px,85vh);padding:0;border:0;overflow:hidden;box-shadow:0 15px 70px #10213155}
+.plan-gallery aside{background:#30444f;color:white;display:flex;flex-direction:column;gap:5px;padding:18px 0;overflow:auto}
+.plan-gallery aside h2{margin:4px 16px 16px}
+.plan-gallery aside input{margin:0 10px 12px;padding:9px;min-width:0;background:white;color:#263542;border:0;border-radius:4px}
+.plan-gallery aside button{padding:10px 16px;text-align:left}
+.plan-gallery aside button:last-child{margin-top:auto}
+.book-workspace .plan-gallery aside button:is(:hover,[aria-pressed=true]){background:#19658d}
+.plan-gallery>section{overflow:auto;padding:14px 24px;background:white}
+.plan-gallery>section>button{float:right;padding:8px}
+.plan-gallery article{border-top:1px solid #e5ebee;display:flex;align-items:center;gap:16px;padding:17px 0}
+.plan-gallery article svg{color:#167798;background:#e2f3f9;border-radius:6px;box-sizing:content-box;padding:12px;flex:none}
+.plan-gallery article p{margin:4px 0 0;color:#596973;font-size:12px;line-height:1.5}
+.book-workspace .plan-gallery article button{margin-left:auto;flex:none;background:#087da8;color:white;padding:7px 10px}
+.plan-gallery article~.empty-templates{display:none}
+.studio-pdf{border-top:1px solid #dce3e6;margin-top:22px;padding-top:18px;display:grid;gap:8px}
+.studio-pdf button{text-align:left;padding:8px}

@@ -12,7 +12,7 @@ export interface ElementStyle { left:number; right:number; before:number; after:
 export interface TitleRun { text:string; font?:string; size?:number; bold?:boolean; italic?:boolean; underline?:boolean }
 export interface TitleRow { align:'Left'|'Center'|'Right'; runs:TitleRun[] }
 export interface BookNode {type:string;text?:string;attrs?:Record<string,any>;marks?:{type:string;attrs?:Record<string,any>}[];content?:BookNode[]}
-export interface BookSettings {enabled:boolean;width:number;height:number;margin:number;gutter:number;font:string;fontSize:number;leading:number;indent:number;spacing:number;facing:boolean;pageNumbers:boolean;header:string;content:BookNode;front?:string;back?:string}
+export interface BookSettings extends DeskSettings {enabled:boolean;documentMode?:boolean;width:number;height:number;margin:number;gutter:number;font:string;fontSize:number;leading:number;indent:number;spacing:number;facing:boolean;pageNumbers:boolean;header:string;content:BookNode;front?:string;back?:string}
 export interface DocumentSettings {book?:BookSettings; paper:'Letter'|'A4'; font:string; fontSize:number; lineHeight:number; marginTop:number; marginBottom:number; marginLeft:number; marginRight:number; header:string; footer:string; headerFirstPage?:boolean; footerFirstPage?:boolean; watermark:string; watermarkEnabled?:boolean; watermarkOpacity?:number; watermarkFont?:string; watermarkSize?:number; watermarkTitle?:boolean; includeTitle?:boolean; showSceneNumbers:boolean; mores:boolean; continueds:boolean; startPage:number; revisionMode:boolean; activeRevision:string; trackChanges:boolean; elements:Record<string,ElementStyle>; }
 export interface ScreenplayDocument { id:string; title:string; paragraphs:Paragraph[]; titlePage:string; titleRows?:TitleRow[]; notes:ScriptNote[]; beats:Beat[]; edges:BeatEdge[]; revisionSets:RevisionSet[]; tags:ProductionTag[]; changes:TrackedChange[]; settings:DocumentSettings; sourceXml?:string; sourceParagraphIds?:string[]; createdAt:string; updatedAt:string; }
 export interface CompatibilityIssue { code:string; severity:'info'|'warning'|'error'; message:string; }
@@ -22,11 +22,17 @@ export interface LayoutLine { paragraphId:string; kind:string; text:string; from
 export interface LayoutPage { number:number; label:string; lines:LayoutLine[]; }
 export interface LayoutMap { pages:LayoutPage[]; width:number; height:number; lineHeight:number; paragraphPages:Record<string,string>; }
 export interface FileHandle { path:string; fingerprint:string; }
-export interface OpenedFile { documentKey?:string; handle:FileHandle; name:string; content:string; format:string; }
+export interface OpenedFile { bytes?:Uint8Array; documentKey?:string; handle:FileHandle; name:string; content:string; format:string; }
 export interface RecoveryEntry { id:string; title:string; updatedAt:string; document:ScreenplayDocument; path?:string; }
 export interface SaveResult { ok:boolean; cancelled?:boolean; conflict?:boolean; error?:string; handle?:FileHandle; }
 export interface SavedVersion {documentId:string; filename:string; title:string; savedAt:string}
+export interface RecentPreview {
+ kind:'book'|'script'|'document'|'file';
+ title?:string; byline?:string; modified?:number; cover?:string; ratio?:number;
+ unavailable?:boolean;
+}
 export interface DesktopAPI {
+ recentPreview(path:string):Promise<RecentPreview>;
  checkWords(words:string[]):Promise<string[]>;spellingMenu(word:string):Promise<string|null>;
  saveVersion(id:string,title:string,xml:string):Promise<SavedVersion>; listVersions(id?:string):Promise<SavedVersion[]>; readVersion(id:string,filename:string):Promise<string>; showVersions():Promise<void>;
  editClipboard(action:'cut'|'copy'|'paste'):Promise<void>;
@@ -36,3 +42,8 @@ export interface DesktopAPI {
  licenses():Promise<string>; onOpen(callback:(file:OpenedFile)=>void):()=>void; onCommand(callback:(command:string)=>void):()=>void;
 }
 declare global { interface Window { desktop?:DesktopAPI; } }
+export interface DeskSettings {
+ byline?:string;bookTitle?:string;target?:number;deadline?:string;writingDays?:number[];
+ comments?:{id:string;quote:string;suggestion?:string;messages:string[];resolved:boolean}[];
+ cards?:{id:string;title:string;body:string;board:string}[];
+}

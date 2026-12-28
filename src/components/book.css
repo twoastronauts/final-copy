@@ -6,3 +6,24 @@
 .app:has(.book-workspace) .statusbar>button,.app:has(.book-workspace) .statusbar>input,.app:has(.book-workspace) .statusbar>span:last-child{display:none}
 
 .book-viewport{overflow:hidden;display:flex;align-items:flex-start;justify-content:center}.book-window{position:relative;overflow:clip;flex:none}.book-strip{margin:0;transform-origin:0 0}
+
+.book-main{display:flex;flex:1;min-height:0}
+.book-main .book-viewport{min-width:0}
+.book-outline{width:min(23vw,244px);flex:none;overflow:auto;background:var(--panel);padding:18px 10px;border-right:1px solid var(--border)}
+.book-outline strong{display:block;padding:0 10px 14px;font-size:14px}
+.book-outline>button{display:block;width:100%;text-align:left;padding:9px;border:none;background:none;overflow-wrap:anywhere}
+.book-outline .outline-level-2{padding-left:24px;opacity:.8}
+.book-outline button:hover,.book-tools button[aria-pressed=true],.book-outline button[aria-current=true]{background:#649d862d;color:inherit}
+.book-outline button[aria-current=true]{box-shadow:inset 3px 0 #51866e;font-weight:600}
+.chapter-tools{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:15px}
+.chapter-tools button{font-size:12px;padding:7px 2px}
+.studio-bar{align-items:center}.studio-bar label{flex-direction:row;align-items:center}.studio-bar button:last-child{margin-left:auto}
+.writing .book-viewport{overflow:auto;display:block;background:var(--panel);padding:0 6%}
+.writing :is(.book-window,.book-strip,.book-editor-host){width:100%!important;height:auto!important;transform:none!important;zoom:1!important;position:static;overflow:visible}
+.writing .book-flow{columns:auto;color:inherit;font:var(--screen-size)/1.75 Georgia,serif;width:100%;max-width:68ch;height:auto;min-height:80vh;margin:auto;padding:48px 0 30vh}
+.writing .book-flow p{margin:0 0 .65em;text-indent:0}
+.writing .book-flow img{max-height:70vh}
+.writing .book-flow h1{margin:1.75em 0 .85em}
+.book-desk{width:min(28vw,285px);overflow:auto;flex:none;padding:18px;background:var(--panel);border-left:1px solid var(--border);font-size:13px}.book-desk label,.book-desk input,.book-desk textarea{display:block;width:100%;margin:8px 0}.book-desk article,.book-desk h3{padding-top:14px;border-top:1px solid var(--border)}.book-desk article{margin-top:14px}.book-desk button{padding:5px 8px}
+.book-highlight{background:#e2b44b50}.book-desk article{overflow-wrap:anywhere}
+.book-flow figure{break-inside:avoid;margin:0;text-align:center}.book-flow figcaption{font-size:.85em}.book-flow figure:has(figcaption) img{max-height:calc(var(--book-text-height) - 40px)}

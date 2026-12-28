@@ -4,7 +4,7 @@ import type {ScreenplayDocument, Paragraph} from '../core/types';
 
 export const LOCAL_ORIGIN = 'final-copy-local';
 const collections = ['notes','beats','edges','revisionSets','tags','changes'] as const;
-const rootFields = ['id','title','titlePage','titleRows','createdAt','sourceXml','sourceParagraphIds'] as const;
+const rootFields = ['id','title','titlePage','titleRows','createdAt'] as const;
 const clone = <T,>(v:T):T => JSON.parse(JSON.stringify(v));
 const equal = (a:unknown,b:unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -41,7 +41,8 @@ export function writeDocument(shared:Y.Doc, next:ScreenplayDocument) {
     for(const key of rootFields){const value=next[key];if(value===undefined)root.delete(key);else if(!equal(root.get(key),value))root.set(key,clone(value));}
     // updatedAt is transport/local state, never generates an endless collaboration echo.
     const settings=shared.getMap<unknown>('settings');
-    syncRecord(settings,next.settings as unknown as Record<string,unknown>);
+    const {book,...script}=next.settings;
+    syncRecord(settings,script);
     const paragraphs=shared.getMap<Y.Map<unknown>>('paragraphs');
     const ids=new Set(next.paragraphs.map(p=>p.id));
     for(const id of Array.from(paragraphs.keys()))if(!ids.has(id))paragraphs.delete(id);
@@ -72,6 +73,9 @@ export function readDocument(shared:Y.Doc):ScreenplayDocument|null {
   const paragraphs=order.map(id=>paragraphMap.get(id)).filter((p):p is Y.Map<unknown>=>!!p).map(readRecord) as unknown as Paragraph[];
   const doc={...root.toJSON(),paragraphs,settings:shared.getMap('settings').toJSON(),updatedAt:new Date().toISOString()} as unknown as ScreenplayDocument;
   for(const name of collections)(doc[name] as unknown)=Array.from(shared.getMap<Y.Map<unknown>>(name).values()).map(readRecord);
+  delete doc.settings.book;
+  delete doc.sourceXml;
+  delete doc.sourceParagraphIds;
   return clone(doc);
 }
 
