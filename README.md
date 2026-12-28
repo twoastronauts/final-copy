@@ -1,16 +1,18 @@
 # Final Copy
 
-## Download Final Copy
+## Download Final Copy 1.1.1
 
 | Your computer | Installer |
 | --- | --- |
-| Windows 11 (64-bit) | **[Download Windows installer (.exe)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.1/Final-Copy-1.0.1-x64.exe)** |
-| Mac with Apple silicon (M-series) | **[Download for Apple silicon (.dmg)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-mac-arm64.dmg)** |
-| Mac with an Intel processor | **[Download for Intel Mac (.dmg)](https://github.com/twoastronauts/final-copy/releases/download/v1.0.0/Final-Copy-1.0.0-mac-x64.dmg)** |
+| Windows 11 (64-bit) | **[Download Windows installer (.exe)](https://github.com/twoastronauts/final-copy/releases/download/v1.1.1/Final-Copy-1.1.1-x64.exe)** |
+| Mac with Apple silicon (M-series) | **[Download for Apple silicon (.dmg)](https://github.com/twoastronauts/final-copy/releases/download/v1.1.1/Final-Copy-1.1.1-mac-arm64.dmg)** |
+| Mac with an Intel processor | **[Download for Intel Mac (.dmg)](https://github.com/twoastronauts/final-copy/releases/download/v1.1.1/Final-Copy-1.1.1-mac-x64.dmg)** |
 
 On Windows, run the installer. On Mac, open the disk image and drag Final Copy into Applications. To check your Mac model, choose **Apple menu → About This Mac** and look for **Chip** or **Processor**.
 
-[Windows portable ZIP](https://github.com/twoastronauts/final-copy/releases/download/v1.0.1/Final-Copy-1.0.1-x64.zip) · [Windows release notes and checksums](https://github.com/twoastronauts/final-copy/releases/tag/v1.0.1)
+[Windows portable ZIP](https://github.com/twoastronauts/final-copy/releases/download/v1.1.1/Final-Copy-1.1.1-x64.zip) · [Release notes](https://github.com/twoastronauts/final-copy/releases/tag/v1.1.1) · [SHA-256 checksums](https://github.com/twoastronauts/final-copy/releases/download/v1.1.1/SHA256SUMS.txt) · [Source code](https://github.com/twoastronauts/final-copy/releases/download/v1.1.1/Final-Copy-source.zip)
+
+Windows installers are unsigned. Mac builds are ad-hoc signed and have not been notarized by Apple. Your operating system may display a warning.
 
 ## About Final Copy
 
